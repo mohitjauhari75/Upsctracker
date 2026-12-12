@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science & Technology — UPSC Syllabus Tracker 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#e8e2d0; --paper-deep:#ddd5bc; --card:#f8f5eb; --card-soft:#f2ede0;
+    --ink:#211d17; --ink-soft:#6d6554; --rule:#cfc5a9; --rule-soft:#e0d8c2;
+    --margin:#423b7a; --gold:#b6873c;
+    --r1:#bd8329; --r1-bg:#fbf3e2; --r2:#2c6b73; --r2-bg:#e9f3f2; --r3:#a3312a; --r3-bg:#fdeceb;
+    --done:#3d7a52; --flagred:#a8402d;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper); color:var(--ink);
+    background-image: radial-gradient(circle at 1px 1px, #00000009 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+  h1,h2,.disp{ font-family:'Fraunces',serif; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+
+  header{
+    padding:20px 16px 16px; text-align:center; position:sticky; top:0; z-index:5;
+    background:linear-gradient(180deg,#f2ede0,#e8e2d0);
+    border-bottom:1px solid var(--rule);
+    box-shadow:0 0 0 3px var(--paper), 0 3px 0 var(--margin), 0 4px 8px #0000000f;
+  }
+  header .fileno{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em;
+    color:var(--margin); text-transform:uppercase; font-weight:700;
+  }
+  header h1{ margin:4px 0 2px; font-size:clamp(24px,6vw,34px); font-weight:700; font-style:italic;}
+  header .sub{ font-family:'IBM Plex Sans',sans-serif; font-size:12.5px; color:var(--ink-soft); }
+
+  .wrap{max-width:900px;margin:0 auto;padding:16px 14px 70px;}
+
+  .backbtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;border:1px solid var(--rule);
+    background:var(--card);padding:7px 14px;border-radius:3px;cursor:pointer;color:var(--ink-soft);
+    margin-bottom:16px; display:inline-block; text-decoration:none;
+  }
+  .backbtn:hover{background:var(--card-soft); color:var(--ink);}
+
+  .dossier{
+    position:relative; background:var(--card); border:1px solid var(--rule); border-radius:4px;
+    padding:20px 20px 16px; margin:0 0 18px; box-shadow:0 3px 10px #00000012;
+  }
+  .dossier::before{
+    content:''; position:absolute; left:14px; top:14px; width:8px; height:8px; border-radius:50%;
+    background:var(--paper); box-shadow: 0 22px 0 var(--paper), 0 44px 0 var(--paper);
+  }
+  .dossier-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap; padding-left:26px; margin-bottom:10px;}
+  .dossier-top .disp{font-size:17px;font-weight:600;}
+  .dossier-top .pct{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:var(--gold);}
+  .bar-outer{height:8px;border-radius:5px;background:var(--rule-soft);overflow:hidden;margin-left:26px;}
+  .bar-inner{height:100%;background:linear-gradient(90deg,var(--gold),#dcae5f);transition:width .3s;}
+
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px;
+    margin:16px 0 4px; padding-left:26px;
+  }
+  .stat-tile{background:var(--card-soft); border:1px solid var(--rule-soft); border-radius:4px; padding:8px 10px;}
+  .stat-num{display:block; font-family:'IBM Plex Mono',monospace; font-size:17px; font-weight:700;}
+  .stat-lbl{display:block; font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-top:2px;}
+
+  .dossier-hint{ font-style:italic; font-size:12px; color:var(--ink-soft); margin:12px 0 2px; padding-left:26px; }
+
+  .controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:8px; margin-top:14px;}
+  .controls button, .controls label.filebtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;font-weight:600;border:1px solid var(--rule);
+    background:#fff;padding:8px 8px;border-radius:4px;cursor:pointer;color:var(--ink);text-align:center;
+  }
+  .controls button:hover, .controls label.filebtn:hover{background:var(--card-soft); border-color:var(--gold);}
+  .controls button.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .controls button.danger{color:var(--margin); border-color:#e6c3ba;}
+  .controls button.danger:hover{background:var(--r3-bg);}
+  .controls input[type=file]{display:none;}
+
+  .search-wrap{margin:0 0 16px;}
+  .search-lbl{ font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--ink-soft); display:block;margin-bottom:5px; }
+  .searchbox{
+    width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:14px;padding:10px 12px;
+    border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);
+  }
+  .searchbox:focus{outline:2px solid var(--gold); outline-offset:1px;}
+
+  .section{ position:relative; margin:26px 0 16px; border-radius:0 4px 4px 4px; overflow:visible; border:1px solid var(--rule); background:var(--card); box-shadow:0 2px 8px #00000010;}
+  .section-tab{ position:absolute; top:-15px; left:14px; font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:11px; color:#fff; padding:3px 10px; border-radius:4px 4px 0 0; letter-spacing:.05em; }
+  .section-head{ display:flex;align-items:center;gap:10px;padding:15px 16px 14px;cursor:pointer; color:#fff; user-select:none; border-radius:0 4px 0 0; }
+  .section-head .tri{font-size:11px;transition:transform .2s; flex-shrink:0;}
+  .section-head.open .tri{transform:rotate(90deg);}
+  .section-head .title{font-size:16px;font-weight:600;flex:1;font-family:'Fraunces',serif;letter-spacing:.2px;}
+  .section-head .count{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:#ffffff30;padding:3px 9px;border-radius:20px;}
+  .section-body{display:none;position:relative;padding:6px 12px 16px 30px;}
+  .section-body.open{display:block;}
+  .section-body::before{ content:''; position:absolute; left:14px; top:2px; bottom:10px; width:2px; background:var(--margin); opacity:.4; }
+
+  .topic{border-top:1px dashed var(--rule); padding:9px 4px 9px 8px;}
+  .topic:first-child{border-top:none;}
+  .topic-head{display:flex;align-items:center;gap:8px;cursor:pointer;padding:5px 2px;}
+  .topic-head .tri{font-size:9.5px;color:var(--ink-soft);transition:transform .2s; flex-shrink:0;}
+  .topic-head.open .tri{transform:rotate(90deg);}
+  .topic-head .tname{font-weight:600;font-size:14.5px;flex:1;font-family:'Fraunces',serif;}
+  .topic-head .tcount{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+  .seal-badge{ font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--r3); background:var(--r3-bg);padding:2px 7px;border-radius:3px;font-weight:700;flex-shrink:0; }
+  .mini-bar{height:5px;border-radius:3px;background:var(--rule-soft);margin:3px 4px 2px;overflow:hidden;}
+  .mini-bar i{display:block;height:100%;}
+
+  .stamp-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 6px 12px 4px; margin:2px 0 6px; border-bottom:1px dashed var(--rule); }
+  .stamp-caption{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; color:var(--ink-soft); text-transform:uppercase; }
+  .stamp-set{display:flex; gap:10px; flex-wrap:wrap;}
+  .stamp-btn{
+    width:42px;height:42px;border-radius:50%; flex-shrink:0; border:2px solid var(--rule); background:#fff;
+    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11.5px; color:#b7ae98; cursor:pointer;
+    display:flex;align-items:center;justify-content:center; transition:transform .12s ease; padding:0;
+  }
+  .stamp-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .stamp-btn:not(:disabled):hover{border-color:var(--gold); color:var(--gold);}
+  .stamp-btn.filled-r1{border:3px solid var(--r1); color:var(--r1); background:var(--r1-bg); box-shadow:0 0 0 2px #fff inset;}
+  .stamp-btn.filled-r2{border:3px solid var(--r2); color:var(--r2); background:var(--r2-bg); box-shadow:0 0 0 2px #fff inset;}
+  .stamp-btn.filled-r3{border:3px solid var(--r3); color:#fff; background:var(--r3); box-shadow:0 2px 6px #a3312a4d;}
+
+  .micro-list{list-style:none;margin:0;padding:2px 4px 6px 6px;display:none;}
+  .micro-list.open{display:block;}
+  .micro-item{ border:1px solid var(--rule-soft); border-radius:6px; padding:9px 10px; margin:6px 0; background:#fffdf9; }
+  .micro-item.checked{background:#f3f9f5;border-color:#cfe3d6;}
+  .micro-row1{display:flex;align-items:flex-start;gap:9px;}
+  .micro-row1 input[type=checkbox]{margin-top:3px;width:17px;height:17px;accent-color:var(--done);cursor:pointer;flex-shrink:0;}
+  .micro-row1 label.mname{cursor:pointer;font-size:14px;line-height:1.4;flex:1;}
+  .micro-item.checked label.mname{color:#71917e;text-decoration:line-through;}
+  .flagbtn{ flex-shrink:0;cursor:pointer;font-size:14px;background:none;border:none;padding:2px 4px; opacity:.35; line-height:1; }
+  .flagbtn.active{opacity:1;}
+  .micro-extra{ display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--rule-soft); font-family:'IBM Plex Sans',sans-serif; gap:8px; flex-wrap:wrap; align-items:center; }
+  .micro-extra.open{display:flex;}
+  .micro-extra .field{display:flex;flex-direction:column;gap:3px;}
+  .micro-extra label.flbl{font-size:10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;}
+  .micro-extra input[type=date]{ font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;padding:5px 7px;border:1px solid var(--rule); border-radius:4px;background:#fff;color:var(--ink); }
+  .micro-extra input[type=text]{ font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;padding:5px 7px;border:1px solid var(--rule); border-radius:4px;background:#fff;color:var(--ink);flex:1;min-width:160px; }
+  .togglebtn{ font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:var(--ink-soft);cursor:pointer; background:none;border:none;text-decoration:underline;padding:0;flex-shrink:0; }
+  .revision-tag{ font-family:'IBM Plex Sans',sans-serif;font-size:10.5px;background:var(--r3-bg);color:var(--flagred); padding:2px 8px;border-radius:20px;flex-shrink:0;font-weight:600; }
+  .remarks-preview{ font-family:'IBM Plex Sans',sans-serif;font-size:11.5px;color:#8a7a5a;margin-top:5px; font-style:italic; }
+  .loading{text-align:center;padding:40px;color:var(--ink-soft);font-family:'IBM Plex Sans',sans-serif;}
+  footer{text-align:center;font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#9c9280;padding:16px;}
+  .sync-status-line{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft,#6b6785); text-align:center; margin:8px 0 0;}
+</style>
+<script src="gh-sync.js"></script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f0c29">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UPSC Tracker">
+</head>
+<body>
+<header>
+  <div class="fileno">GS Score Syllabus · Case File 05</div>
+  <h1>Science & Technology</h1>
+  <div class="sub">UPSC Tracker 2026-27</div>
+</header>
+<div class="wrap">
+  <a class="backbtn" href="main.html">‹ All subjects</a>
+
+  <div class="dossier">
+    <div class="dossier-top">
+      <span class="disp" id="overallLabel">Loading…</span>
+      <span class="pct" id="overallPct"></span>
+    </div>
+    <div class="bar-outer"><div class="bar-inner" id="overallBar" style="width:0%"></div></div>
+
+    <div class="stat-grid">
+      <div class="stat-tile"><span class="stat-num" id="flagCount">0</span><span class="stat-lbl">Flagged</span></div>
+      <div class="stat-tile"><span class="stat-num" id="remarkCount">0</span><span class="stat-lbl">With remarks</span></div>
+      <div class="stat-tile"><span class="stat-num" id="sealedCount">0</span><span class="stat-lbl">Sealed 3×</span></div>
+      <div class="stat-tile"><span class="stat-num" id="passCount">0</span><span class="stat-lbl">Revision passes</span></div>
+    </div>
+    <div class="dossier-hint">Tap R1 → R2 → R3 on a topic each time you revise it. R2 unlocks after R1, R3 after R2.</div>
+
+    <div class="controls">
+      <button onclick="expandAll(true)">Expand all</button>
+      <button onclick="expandAll(false)">Collapse all</button>
+      <button onclick="toggleFlagged()" id="flagFilterBtn">🚩 Flagged only</button>
+      <button onclick="toggleRevision()" id="revFilterBtn">📌 Needs revision</button>
+      <button onclick="clearFilter()">Clear filters</button>
+      <button onclick="exportData()">⬇ Export</button>
+      <label class="filebtn">⬆ Import<input type="file" id="importFile" accept=".json"></label>
+      <button onclick="forceSyncNow()" id="forceSyncBtn">🔄 Force Sync</button>
+      <button onclick="resetProgress()" class="danger">Reset all</button>
+    </div>
+  </div>
+
+  <div class="sync-status-line" id="ghSyncBadge">☁️ Sync off</div>
+
+  <div class="search-wrap">
+    <label class="search-lbl">SEARCH FILE</label>
+    <input class="searchbox" id="searchBox" type="text" placeholder="Search topics or subtopics…">
+  </div>
+
+  <div id="app"><div class="loading">Loading tracker…</div></div>
+</div>
+<footer>Progress saved automatically in this browser (localStorage) · Export regularly as backup.</footer>
+<script>
+const MODULE_DATA = [
+{name:"Chemistry & Physics", color:"#423b7a", topics:[
+  {name:"Chemistry", items:["Elements and Molecules", "States of Matters", "Atomic structure", "Chemical bonding", "Metals and non-metals", "Metallurgy", "Acid and base", "Applications of electro-chemistry", "Properties of fundamental particles", "Properties of solution", "Chemicals in everyday life", "Polymers and Biopolymers", "Chemistry of Pharmaceuticals", "Carbon and its allotropes", "Hydrocarbons and their derivatives", "Biomolecules", "Vitamins and Enzymes"]},
+  {name:"Physics", items:["Universe", "Fundamental forces", "Planets, stars, and galaxies", "Energy and its various types", "Optics", "Dark matter and energy", "Electromagnetic spectrum", "Big-bang theory and singularity", "Black holes", "Laws and theories in physics, Relativity", "Neutrino Observatory", "Electromagnetism", "Gravitational Waves", "Heat and thermodynamics", "Waves (Mechanical, Electromagnetic waves)", "Sunspot", "Magnetars and Neutron stars", "Sub-atomic particles"]}
+]},
+{name:"Biology", color:"#3d7a52", topics:[
+  {name:"Basics of Life & Evolution", items:["Chemical Building Blocks of Life", "History and Origin of Life", "Viruses", "Prokaryotes", "Eukaryotes", "Diversity of Living Things", "Protists", "Classification and Domains of Life", "Plants", "Fungi", "Animals", "Evolution of Life", "Human Evolution"]},
+  {name:"Genetics & Cells", items:["Inheritance", "DNA and RNA", "Gene Expression", "Gene Regulation", "Mutation", "Cell Structure", "Membranes", "Cell-Cell Interactions", "Respiration", "Energy and Metabolism", "Cells Division", "Tissues (Epithelial, Connective, Muscle, Nervous, Myocardial, Hepatic)"]},
+  {name:"Physiology & Nutrition", items:["Organ system and Human physiology", "Endocrine System", "Respiratory system", "Circulatory system", "Skeletal and Muscular Systems", "Reproduction", "Excretion, Osmoregulation and Thermoregulation", "The Digestive System", "Immune system", "Nutrition (Classification by Source of Energy and Carbon)", "Plant Nutrition", "Animal Nutrition", "Human Diet", "Plant physiology (Photosynthesis, Respiration, Plant-water balance, Reproduction)"]},
+  {name:"Applied Biology", items:["Economic Zoology (Microbes in Human Welfare, Beneficial animals, Beneficial insects)", "Economic botany (Family of angiosperms, Tissue culture, Grafting, Horticulture)", "Imaging techniques (CT scan, Magnetic resonance imaging, Positron emission tomography)", "Biological fuel generation (Fossils fuels, Biofuels from biomass, Biodiesel, Natural gas and petroleum, Hydrogen)"]}
+]},
+{name:"Biotechnology & Human Health", color:"#a85c32", topics:[
+  {name:"Biotechnology", items:["Genetic Engineering, Process, and Application", "Genomics", "Proteomics", "RNA Types & Technology", "Genome sequencing and Its Applications", "Application of biotechnology in Environment (Bio composting, Bioremediation, Microbial remediation, Carbon capture Technology)", "Plant biotechnology (Transgenic plants, Methods and application)", "Animal biotechnology (Embryo transfer technology, Stem cells and their engineering, Biopharmaceuticals/therapeutic proteins, Transgenic animals)", "Application of Biotechnology in Food and beverage industry (Bioprocessing, Bioreactors, Manipulation of Enzymes, Food processing, Single cell protein, Food fortification)", "Application of Biotechnology in agriculture (GM technology, GM crops, Pest Resistant Plants)", "Biotechnology and medicine (Gene Editing, Gene therapy, Molecular Diagnosis, PCR, ELISA, Antibody-Antigen interactions and detections)", "Human Diseases (Brain fingerprinting technology)", "Bioethics and Biopiracy", "Biosafety protocols", "IPR in Biotechnology", "Recent trends in biotechnology and applied biotechnology"]},
+  {name:"Human Health & Diseases", items:["Common diseases in human and their causative agents", "Extra chromosomal inheritance and disease", "Vector borne diseases", "Water borne diseases", "Diseases due to nutrient deficiency", "Molecular biology and human disease", "Lifestyle diseases", "Chromosomal inheritance and disease", "Immunity and its types", "Vaccination and Immunisation", "Vaccination program of India", "Monoclonal antibodies therapy", "Antimicrobial drug resistance", "Medicines", "Antibiotics", "Antiviral and antifungal drugs", "Drug formulations", "Drug pricing in India", "Pharmacogenetics"]}
+]},
+{name:"Space & Defence Technology", color:"#2d6b4f", topics:[
+  {name:"Space Technology", items:["Types of orbits", "Satellite communications", "Types of Launch Vehicles and application", "Remote sensing and its applications", "Ground Segment-As-A-Service", "Space missions of key space agencies", "Green Propellant", "Deep Space Atomic Clock", "NASA", "ISRO", "JAXA", "ESA", "ROSCOSMOS", "CNSA", "Strategic dimensions", "Space weapons", "A-SAT technology", "Laser technology", "HGV technology", "International Space Collaboration", "ISRO and its role in national development", "Private sector in space", "Various Space Observatories", "Public-private partnership in space sector", "Various Telemetry", "Navigation (Global Positioning System, Galileo, GLONASS, IRNSS)", "Cryogenics", "Space Technology", "Nanosatellites", "Electric Propulsion", "Aviation Internet, Starlink communication", "Geopolitics of outer space"]},
+  {name:"Defence & Nuclear Energy", items:["Missile System & Classification", "Ballistics And Cruise Missile", "India's Missile System", "Integrated Guided Missile Program", "Missile Defence Programmes", "Defence Technology", "Application of robotics in defence sector", "Application of AI in defence", "Internet of Military Things (IoMT)", "Cyber warfare, and preparedness", "Chemical Weapons", "Drone technology", "Unmanned Aerial Vehicle", "Biological Weapons", "Directed Energy Weapons", "Stealth technology", "Defence Reforms", "Advanced Defence Equipment", "CDS", "Air Defence system", "Various committees and recommendations", "3-D printing missiles", "Lethal Autonomous Weapons", "Domains of Warfare", "Hypersonic technology", "Hypersonic glide vehicles", "Hypersonic cruise missiles", "Defence Platforms (Submarine, Aircraft carrier)", "Weapon System (Classical weapons, Weapon of mass destruction, Fission and fusion bombs, Combat aircraft)", "Defence Organizations and laboratories", "Defence Exercises", "Types of nuclear reactions", "Nuclear Energy and its application", "Civil and military applications of Nuclear Energy", "Nuclear Fuels and Centrifugation", "Nuclear Reactor", "Radioactive Waste", "Nuclear & Radiological Disasters", "Institutions involved in Nuclear Energy Development (Department of Atomic Energy, Atomic Energy Regulatory Board, Bhabha Atomic Research Centre, Indira Gandhi Centre for Atomic Research)", "Nuclear Policy of India", "Nuclear Radiation and Its impact"]}
+]},
+{name:"Emerging Technologies & IT", color:"#6b446a", topics:[
+  {name:"IT, Electronics & Telecom", items:["Components of IT", "Computers", "Generation of computers", "Computer terminologies", "Application of IT", "Supercomputer and its applications", "Cloud computing", "Information Technology", "IT enabled services", "Display Technologies (Cathode ray, LCD, LED, Plasma Monitors, OLED, AMOLED)", "Net Neutrality", "Internet of Things", "Mobile Generations", "Smartphone", "Cyber-crime and Security", "Big Data Initiative and Privacy", "Government Initiatives"]},
+  {name:"Nano-Science & Nano-Technology", items:["Basics of Nano Science and Nano Technology", "Nanomaterial", "Applications of Nano Technology (Nano medicine, Agriculture, Semiconductors and computing, Food, Textiles, Sustainable energy, Environment, Transport, Space)", "Impacts of Nano Technology (Adverse Health and Environmental, Social and Ethical Impacts)", "Nano Science & Nano technology in India"]},
+  {name:"Robotics & AI", items:["Robotics", "Machine vs Computer vs Robots", "Parts of a Robot", "Classification of Robots", "Advantages and Disadvantages of Robot", "Applications of Robotics", "AI", "Neural networks", "Machine Learning and Deep learning", "Application of AI", "Artificial Intelligence and Robotics"]},
+  {name:"IPR", items:["What are Intellectual Property Rights (IPR)?", "International Agreements and Institution on IPR", "IPR Regime in India", "National Intellectual Property Rights Policy", "Types of Intellectual Property Rights"]}
+]},
+{name:"Institutions, Policy & Contemporary Issues", color:"#a3492f", topics:[
+  {name:"Institutions & Policy", items:["India's policy in the field of the science and technology", "Various policies for S&T", "Institutional structure", "Department of Science & Technology", "CSIR", "Science and Engineering Research Board", "Technology Development Board", "National Accreditation Board For Testing And Calibration Laboratories", "Science and technology as a source of Human Resource Development", "Awards related to Science", "India and global collaboration in science projects", "Technology Vision Document 2035"]},
+  {name:"Contemporary Issues (Space, IT, Defence, Nano, AI)", items:["PRATUSH - India's Moon based Telescope", "Soft Landing on Moon", "NISAR Mission", "ISRO to launch XPoSat", "Aditya L1 Mission", "Applications of NavIC", "Chandrayaan-3", "Indian Space Policy - 2023", "EOS-06 satellite", "ISRO launches new rocket SSLV-D2", "NASA's Artemis mission", "LIGO Project", "The Dark Web", "Europe's AI Convention", "US-UK Partnership on AI", "World's first AI Law", "India AI 2023", "Personalised Adaptive Learning (PAL) with AI", "Dark Pattrens", "Generative artificial intelligence (GAI)", "Organoid Intelligence", "5G Technology launched in its full pace in India", "Deepfakes", "China's Offensive Air Capabilities along LAC", "LVM3 Commercialisation", "Development of Electric Propulsion System For Indian Warships", "Kavach system", "National Quantum Mission (NQM)", "Nanoparticle and Cancer treatment", "Room temperature superconductivity", "Quantum Computing", "Graphene", "Nano Urea", "Brainoware", "Carbon Nanoflorets", "Drones to monitor worksites", "HAL to provide MRO for MQ-9B drone", "New Autonomous Flying Wing Technology Demonstrator"]},
+  {name:"Contemporary Issues (Nuclear, Bio, Renewables, Awards)", items:["Role of Nuclear Technology in Global Food Safety", "50 years of Pokhran-I", "Nuclear Power and Waste Management", "Radiocarbon dating", "Breakthrough in nuclear fusion energy", "MIRV Technology", "The evolution of Neuroscience", "10,000 genome project completed", "Navigating the Ethical Frontiers of CRISPR", "The untapped potential of stem cells", "mRNA, the Next Frontier for Personalized Medicine", "Population-level genome sequencing", "India fight against cancer and Cancer care", "Pink Bollworm Threat for Bt Cotton", "Metagenome Sequencing", "Understanding a Human Pan-genome Map", "Mitochondrial Donation Treatment (MDT)", "CAR T-Cell Therapy", "Gene Therapy for Hemophilia A", "Global Trans Fat Elimination", "Flex-fuel prototype", "Hydrogen Fuel Cell", "Electric Batteries and Electrochemical Cells", "Green Hydrogen", "Chemistry Nobel 2023", "Nobel Prize in Medicine 2023", "Nobel Prize in Physics 2023", "Shrinivas R Kulkarni Awarded Shaw Prize", "Blavatnik Awards in UK", "Subra Suresh - National Medal of Science"]}
+]}
+];
+const STORAGE_KEY = 'upsc-sci-v1'; 
+
+let records = {};
+let sectionOpenState = {};
+let topicOpenState = {};
+let extraOpenState = {};
+let searchTerm = '';
+let flaggedOnly = false;
+let revisionFilter = false;
+
+function idFor(si, ti, ii){ return si+'-'+ti+'-'+ii; }
+function stampId(si, ti){ return 'trev-'+si+'-'+ti; }
+function today(){ return new Date().toISOString().slice(0,10); }
+
+function loadRecords(){
+  try{ const raw = localStorage.getItem(STORAGE_KEY); records = raw ? JSON.parse(raw) : {}; }catch(e){ records = {}; }
+}
+function saveRecords(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+  if(window.ghSync) window.ghSync.push(STORAGE_KEY, records);
+}
+
+async function forceSyncNow(){
+  const badge = document.getElementById('ghSyncBadge');
+  const btn = document.getElementById('forceSyncBtn');
+  if(!window.ghSync){ if(badge) badge.textContent='☁️ Sync not available'; return; }
+  if(btn) btn.disabled = true;
+  if(badge) badge.textContent = '☁️ Syncing…';
+  try{
+    // 1) push any local edits that were still queued/debounced
+    await window.ghSync.flushNow();
+    // 2) pull latest from the cloud (covers changes made on other devices)
+    const remote = await window.ghSync.pull(STORAGE_KEY);
+    if(remote){
+      records = Object.assign({}, records, remote);
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+      render();
+    }
+    if(badge) badge.textContent = '☁️ Synced ' + new Date().toLocaleTimeString();
+  }catch(e){
+    console.warn('[forceSyncNow] failed', e);
+    if(badge) badge.textContent = '☁️ Sync ERROR — check token';
+  }finally{
+    if(btn) btn.disabled = false;
+  }
+}
+function getRec(id){ return records[id] || {done:false, date:'', flag:false, remarks:''}; }
+function setRec(id, patch){ records[id] = Object.assign(getRec(id), patch); saveRecords(); }
+function getStamp(id){ return records[id] || {r1:false, r1date:'', r2:false, r2date:'', r3:false, r3date:''}; }
+function setStamp(id, patch){ records[id] = Object.assign(getStamp(id), patch); saveRecords(); }
+
+function toggleStamp(tid, level){
+  const rec = getStamp(tid);
+  if(level==='r1'){
+    if(rec.r1) setStamp(tid,{r1:false,r1date:'',r2:false,r2date:'',r3:false,r3date:''});
+    else setStamp(tid,{r1:true, r1date:today()});
+  } else if(level==='r2'){
+    if(!rec.r1) return;
+    if(rec.r2) setStamp(tid,{r2:false,r2date:'',r3:false,r3date:''});
+    else setStamp(tid,{r2:true, r2date:today()});
+  } else if(level==='r3'){
+    if(!rec.r2) return;
+    if(rec.r3) setStamp(tid,{r3:false,r3date:''});
+    else setStamp(tid,{r3:true, r3date:today()});
+  }
+  render();
+}
+
+function stampAngle(seed){
+  let h = 0;
+  for(let i=0;i<seed.length;i++) h = (h*31 + seed.charCodeAt(i)) | 0;
+  return (Math.abs(h) % 9) - 4;
+}
+
+function buildStampRow(tid, trec){
+  const row = document.createElement('div');
+  row.className = 'stamp-row';
+
+  const cap = document.createElement('span');
+  cap.className = 'stamp-caption';
+  cap.textContent = 'Revision passes';
+  row.appendChild(cap);
+
+  const set = document.createElement('div');
+  set.className = 'stamp-set';
+
+  const levels = [
+    {key:'r1', label:'R1', dateKey:'r1date', unlocked:true},
+    {key:'r2', label:'R2', dateKey:'r2date', unlocked: !!trec.r1},
+    {key:'r3', label:'R3', dateKey:'r3date', unlocked: !!trec.r2}
+  ];
+
+  levels.forEach(lv=>{
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stamp-btn' + (trec[lv.key] ? (' filled-'+lv.key) : '');
+    btn.textContent = lv.label;
+    btn.disabled = !lv.unlocked;
+    if(trec[lv.key]){
+      btn.style.transform = 'rotate('+stampAngle(tid+lv.key)+'deg)';
+      btn.title = 'Revised on ' + (trec[lv.dateKey] || '—') + ' · tap to undo';
+    } else {
+      btn.title = lv.unlocked ? 'Mark this revision pass' : 'Complete the previous pass first';
+    }
+    btn.onclick = (e)=>{ e.stopPropagation(); toggleStamp(tid, lv.key); };
+    set.appendChild(btn);
+  });
+
+  row.appendChild(set);
+  return row;
+}
+
+function computeStats(sections){
+  let done=0, flagged=0, withRemarks=0, total=0, sealed=0, totalTopics=0, passes=0;
+  sections.forEach((sec,si)=>{
+    sec.topics.forEach((topic,ti)=>{
+      totalTopics++;
+      const trec = getStamp(stampId(si,ti));
+      if(trec.r1) passes++;
+      if(trec.r2) passes++;
+      if(trec.r3){ passes++; sealed++; }
+      topic.items.forEach((item,ii)=>{
+        total++;
+        const r = getRec(idFor(si,ti,ii));
+        if(r.done) done++;
+        if(r.flag) flagged++;
+        if(r.remarks && r.remarks.trim()) withRemarks++;
+      });
+    });
+  });
+  return {done, flagged, withRemarks, total, sealed, totalTopics, passes};
+}
+
+function matchesSearch(text){
+  if(!searchTerm) return true;
+  return text.toLowerCase().includes(searchTerm.toLowerCase());
+}
+
+function render(){
+  const SECTIONS = MODULE_DATA;
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  SECTIONS.forEach((sec, si)=>{
+    let secDone=0, secTotal=0;
+    const topicNodes = [];
+
+    sec.topics.forEach((topic, ti)=>{
+      let tDone=0, tTotal=0;
+      const itemNodes = [];
+      const topicKey = si+'-'+ti;
+
+      topic.items.forEach((item, ii)=>{
+        const id = idFor(si,ti,ii);
+        const rec = getRec(id);
+        const fullText = topic.name + ' ' + item;
+        if(!matchesSearch(fullText)) return;
+        if(flaggedOnly && !rec.flag) return;
+
+        secTotal++; tTotal++;
+        if(rec.done){ tDone++; secDone++; }
+
+        const li = document.createElement('li');
+        li.className = 'micro-item' + (rec.done?' checked':'');
+
+        const row1 = document.createElement('div');
+        row1.className = 'micro-row1';
+
+        const cb = document.createElement('input');
+        cb.type='checkbox'; cb.checked=rec.done; cb.id='cb-'+id;
+        cb.onchange = ()=>{
+          const patch = {done: cb.checked};
+          if(cb.checked && !rec.date) patch.date = today();
+          setRec(id, patch);
+          render();
+        };
+
+        const lbl = document.createElement('label');
+        lbl.className='mname'; lbl.htmlFor='cb-'+id; lbl.textContent = item;
+
+        const flagBtn = document.createElement('button');
+        flagBtn.className = 'flagbtn' + (rec.flag?' active':'');
+        flagBtn.title = 'Flag for revision';
+        flagBtn.textContent = '🚩';
+        flagBtn.onclick = ()=>{ setRec(id,{flag: !rec.flag}); render(); };
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'togglebtn';
+        toggleBtn.textContent = extraOpenState[id] ? 'hide details' : 'date / remarks';
+        toggleBtn.onclick = ()=>{ extraOpenState[id] = !extraOpenState[id]; render(); };
+
+        row1.appendChild(cb); row1.appendChild(lbl);
+        if(rec.flag){
+          const tag = document.createElement('span');
+          tag.className='revision-tag'; tag.textContent='revise';
+          row1.appendChild(tag);
+        }
+        row1.appendChild(flagBtn);
+        row1.appendChild(toggleBtn);
+        li.appendChild(row1);
+
+        if(!extraOpenState[id] && rec.remarks && rec.remarks.trim()){
+          const prev = document.createElement('div');
+          prev.className='remarks-preview';
+          prev.textContent = '📝 ' + rec.remarks;
+          li.appendChild(prev);
+        }
+
+        const extra = document.createElement('div');
+        extra.className = 'micro-extra' + (extraOpenState[id]?' open':'');
+
+        const dateField = document.createElement('div');
+        dateField.className='field';
+        const dateLbl = document.createElement('label');
+        dateLbl.className='flbl'; dateLbl.textContent='Completed on';
+        const dateInp = document.createElement('input');
+        dateInp.type='date'; dateInp.value = rec.date || '';
+        dateInp.onchange = ()=> setRec(id,{date: dateInp.value});
+        dateField.appendChild(dateLbl); dateField.appendChild(dateInp);
+
+        const remField = document.createElement('div');
+        remField.className='field'; remField.style.flex='1'; remField.style.minWidth='180px';
+        const remLbl = document.createElement('label');
+        remLbl.className='flbl'; remLbl.textContent='Remarks';
+        const remInp = document.createElement('input');
+        remInp.type='text'; remInp.placeholder='e.g. revise concept...';
+        remInp.value = rec.remarks || '';
+        remInp.onblur = ()=> setRec(id,{remarks: remInp.value});
+        remInp.onkeydown = (e)=>{ if(e.key==='Enter'){ remInp.blur(); render(); } };
+        remField.appendChild(remLbl); remField.appendChild(remInp);
+
+        extra.appendChild(dateField); extra.appendChild(remField);
+        li.appendChild(extra);
+
+        itemNodes.push(li);
+      });
+
+      if(itemNodes.length===0) return;
+
+      const tid = stampId(si,ti);
+      const trec = getStamp(tid);
+      const topicMastered = tTotal>0 && tDone===tTotal;
+      if(revisionFilter && !(topicMastered && !trec.r3)) return;
+
+      const topicDiv = document.createElement('div');
+      topicDiv.className='topic';
+      const tHead = document.createElement('div');
+      const isTopicOpen = !!topicOpenState[topicKey] || !!searchTerm || flaggedOnly || revisionFilter;
+      tHead.className='topic-head'+(isTopicOpen?' open':'');
+      tHead.onclick = ()=>{ topicOpenState[topicKey] = !isTopicOpen; render(); };
+
+      const tri = document.createElement('span'); tri.className='tri'; tri.textContent='▶';
+      const tname = document.createElement('span'); tname.className='tname'; tname.textContent=topic.name;
+      const tcount = document.createElement('span'); tcount.className='tcount'; tcount.textContent=tDone+'/'+tTotal;
+      tHead.appendChild(tri); tHead.appendChild(tname); tHead.appendChild(tcount);
+      if(trec.r3){
+        const seal = document.createElement('span'); seal.className='seal-badge'; seal.textContent='SEALED';
+        tHead.appendChild(seal);
+      }
+
+      const miniBarOuter = document.createElement('div'); miniBarOuter.className='mini-bar';
+      const miniBarInner = document.createElement('i');
+      miniBarInner.style.width = (tTotal? (100*tDone/tTotal):0)+'%';
+      miniBarInner.style.background = sec.color;
+      miniBarOuter.appendChild(miniBarInner);
+
+      topicDiv.appendChild(tHead);
+      topicDiv.appendChild(miniBarOuter);
+
+      if(isTopicOpen){
+        topicDiv.appendChild(buildStampRow(tid, trec));
+      }
+
+      const ul = document.createElement('ul');
+      ul.className='micro-list'+(isTopicOpen?' open':'');
+      itemNodes.forEach(n=>ul.appendChild(n));
+      topicDiv.appendChild(ul);
+
+      topicNodes.push(topicDiv);
+    });
+
+    if(topicNodes.length===0) return;
+
+    const secDiv = document.createElement('div'); secDiv.className='section';
+
+    const tab = document.createElement('div'); tab.className='section-tab';
+    tab.textContent = String(si+1).padStart(2,'0');
+    tab.style.background = sec.color;
+    secDiv.appendChild(tab);
+
+    const head = document.createElement('div');
+    const isSecOpen = !!sectionOpenState[si] || !!searchTerm || flaggedOnly || revisionFilter;
+    head.className='section-head'+(isSecOpen?' open':'');
+    head.style.background = sec.color;
+    head.onclick = ()=>{ sectionOpenState[si] = !isSecOpen; render(); };
+
+    const title = document.createElement('span'); title.className='title'; title.textContent=sec.name;
+    const count = document.createElement('span'); count.className='count'; count.textContent=secDone+'/'+secTotal;
+    const stri = document.createElement('span'); stri.className='tri'; stri.textContent='▶';
+    head.appendChild(stri); head.appendChild(title); head.appendChild(count);
+
+    const body = document.createElement('div');
+    body.className='section-body'+(isSecOpen?' open':'');
+    topicNodes.forEach(n=>body.appendChild(n));
+
+    secDiv.appendChild(head); secDiv.appendChild(body);
+    app.appendChild(secDiv);
+  });
+
+  if(app.children.length===0){
+    app.innerHTML = '<div class="loading">No topics match your search/filter.</div>';
+  }
+
+  const stats = computeStats(MODULE_DATA);
+  const pct = stats.total? Math.round(100*stats.done/stats.total) : 0;
+  document.getElementById('overallLabel').textContent = 'Science & Technology · '+stats.done+' / '+stats.total+' topics studied';
+  document.getElementById('overallPct').textContent = pct+'%';
+  document.getElementById('overallBar').style.width = pct+'%';
+  document.getElementById('flagCount').textContent = stats.flagged;
+  document.getElementById('remarkCount').textContent = stats.withRemarks;
+  document.getElementById('sealedCount').textContent = stats.sealed + '/' + stats.totalTopics;
+  document.getElementById('passCount').textContent = stats.passes;
+
+  document.getElementById('flagFilterBtn').classList.toggle('active', flaggedOnly);
+  document.getElementById('revFilterBtn').classList.toggle('active', revisionFilter);
+}
+
+function expandAll(state){
+  MODULE_DATA.forEach((s,si)=>{
+    sectionOpenState[si]=state;
+    s.topics.forEach((t,ti)=>{ topicOpenState[si+'-'+ti]=state; });
+  });
+  render();
+}
+
+function toggleFlagged(){
+  flaggedOnly = !flaggedOnly;
+  if(flaggedOnly) revisionFilter = false;
+  render();
+}
+function toggleRevision(){
+  revisionFilter = !revisionFilter;
+  if(revisionFilter) flaggedOnly = false;
+  render();
+}
+function clearFilter(){
+  flaggedOnly = false;
+  revisionFilter = false;
+  searchTerm = '';
+  document.getElementById('searchBox').value = '';
+  render();
+}
+
+function resetProgress(){
+  if(!confirm('Reset ALL progress (checks, dates, flags, remarks, revision stamps) for Science & Technology?')) return;
+  records = {};
+  saveRecords();
+  render();
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(records, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'upsc-sci-progress.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('importFile').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt){
+    try{
+      const imported = JSON.parse(evt.target.result);
+      records = Object.assign({}, records, imported);
+      saveRecords();
+      render();
+      alert('Progress imported successfully.');
+    }catch(err){
+      alert('Invalid file. Could not import.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+document.getElementById('searchBox').addEventListener('input', function(e){
+  searchTerm = e.target.value.trim();
+  render();
+});
+
+(async function init(){
+  loadRecords();
+  
+  // Pull from cloud FIRST before rendering
+  if(window.ghSync){
+    const remote = await window.ghSync.pull(STORAGE_KEY);
+    if(remote){
+      records = Object.assign({}, records, remote);
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+    }
+  }
+  
+  // NOW render with merged data
+  render();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('service-worker.js').then((reg)=>{
+      // Always ask for the latest service-worker.js right away, so an
+      // update deployed on the server is picked up on next visit instead
+      // of silently sitting there until the browser feels like checking.
+      reg.update().catch(()=>{});
+      // If a new SW takes over control (after update), reload once so
+      // the page is served fresh content instead of a stale cached shell.
+      let refreshed = false;
+      navigator.serviceWorker.addEventListener('controllerchange', ()=>{
+        if(refreshed) return;
+        refreshed = true;
+        window.location.reload();
+      });
+    }).catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

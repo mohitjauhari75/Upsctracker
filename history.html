@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History — UPSC Syllabus Tracker 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#e8e2d0; --paper-deep:#ddd5bc; --card:#f8f5eb; --card-soft:#f2ede0;
+    --ink:#211d17; --ink-soft:#6d6554; --rule:#cfc5a9; --rule-soft:#e0d8c2;
+    --margin:#a8402d; --gold:#b6873c;
+    --r1:#bd8329; --r1-bg:#fbf3e2; --r2:#2c6b73; --r2-bg:#e9f3f2; --r3:#a3312a; --r3-bg:#fdeceb;
+    --done:#3d7a52; --flagred:#a8402d;
+
+    --ancient:#a3492f; --medieval:#8a6d1f; --modern:#2f6b4f; --postind:#3a5a8c;
+    --world:#7a4d8c; --culture:#b8552f; --contemp:#2f7a7a; --personal:#6b3f6b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper); color:var(--ink);
+    background-image:
+      radial-gradient(circle at 1px 1px, #00000009 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+  h1,h2,.disp{ font-family:'Fraunces',serif; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+
+  header{
+    padding:20px 16px 16px; text-align:center; position:sticky; top:0; z-index:5;
+    background:linear-gradient(180deg,#f2ede0,#e8e2d0);
+    border-bottom:1px solid var(--rule);
+    box-shadow:0 0 0 3px var(--paper), 0 3px 0 var(--margin), 0 4px 8px #0000000f;
+  }
+  header .fileno{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em;
+    color:var(--margin); text-transform:uppercase; font-weight:700;
+  }
+  header h1{ margin:4px 0 2px; font-size:clamp(24px,6vw,34px); font-weight:700; font-style:italic;}
+  header .sub{ font-family:'IBM Plex Sans',sans-serif; font-size:12.5px; color:var(--ink-soft); }
+
+  .wrap{max-width:900px;margin:0 auto;padding:16px 14px 70px;}
+
+  .backbtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;border:1px solid var(--rule);
+    background:var(--card);padding:7px 14px;border-radius:3px;cursor:pointer;color:var(--ink-soft);
+    margin-bottom:16px; display:inline-block; text-decoration:none;
+  }
+  .backbtn:hover{background:var(--card-soft); color:var(--ink);}
+
+  /* ---- dossier summary card ---- */
+  .dossier{
+    position:relative; background:var(--card); border:1px solid var(--rule); border-radius:4px;
+    padding:20px 20px 16px; margin:0 0 18px; box-shadow:0 3px 10px #00000012;
+  }
+  .dossier::before{ /* punch holes, binder feel */
+    content:''; position:absolute; left:14px; top:14px; width:8px; height:8px; border-radius:50%;
+    background:var(--paper); box-shadow: 0 22px 0 var(--paper), 0 44px 0 var(--paper);
+  }
+  .dossier-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding-left:26px; margin-bottom:10px;}
+  .dossier-top .disp{font-size:17px;font-weight:600;}
+  .dossier-top .pct{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:var(--gold);}
+  .bar-outer{height:8px;border-radius:5px;background:var(--rule-soft);overflow:hidden;margin-left:26px;}
+  .bar-inner{height:100%;background:linear-gradient(90deg,var(--gold),#dcae5f);transition:width .3s;}
+
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px;
+    margin:16px 0 4px; padding-left:26px;
+  }
+  .stat-tile{background:var(--card-soft); border:1px solid var(--rule-soft); border-radius:4px; padding:8px 10px;}
+  .stat-num{display:block; font-family:'IBM Plex Mono',monospace; font-size:17px; font-weight:700;}
+  .stat-lbl{display:block; font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-top:2px;}
+
+  .dossier-hint{
+    font-style:italic; font-size:12px; color:var(--ink-soft); margin:12px 0 2px; padding-left:26px;
+  }
+
+  .controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:8px; margin-top:14px;}
+  .controls button, .controls label.filebtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;font-weight:600;border:1px solid var(--rule);
+    background:#fff;padding:8px 8px;border-radius:4px;cursor:pointer;color:var(--ink);text-align:center;
+  }
+  .controls button:hover, .controls label.filebtn:hover{background:var(--card-soft); border-color:var(--gold);}
+  .controls button.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .controls button.danger{color:var(--margin); border-color:#e6c3ba;}
+  .controls button.danger:hover{background:var(--r3-bg);}
+  .controls input[type=file]{display:none;}
+
+  .search-wrap{margin:0 0 16px;}
+  .search-lbl{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--ink-soft);
+    display:block;margin-bottom:5px;
+  }
+  .searchbox{
+    width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:14px;padding:10px 12px;
+    border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);
+  }
+  .searchbox:focus{outline:2px solid var(--gold); outline-offset:1px;}
+
+  /* ---- sections (case-file folders) ---- */
+  .section{ position:relative; margin:26px 0 16px; border-radius:0 4px 4px 4px; overflow:visible;
+    border:1px solid var(--rule); background:var(--card); box-shadow:0 2px 8px #00000010;}
+  .section-tab{
+    position:absolute; top:-15px; left:14px; font-family:'IBM Plex Mono',monospace; font-weight:700;
+    font-size:11px; color:#fff; padding:3px 10px; border-radius:4px 4px 0 0; letter-spacing:.05em;
+  }
+  .section-head{
+    display:flex;align-items:center;gap:10px;padding:15px 16px 14px;cursor:pointer;
+    color:#fff; user-select:none; border-radius:0 4px 0 0;
+  }
+  .section-head .tri{font-size:11px;transition:transform .2s; flex-shrink:0;}
+  .section-head.open .tri{transform:rotate(90deg);}
+  .section-head .title{font-size:16px;font-weight:600;flex:1;font-family:'Fraunces',serif;letter-spacing:.2px;}
+  .section-head .count{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:#ffffff30;padding:3px 9px;border-radius:20px;}
+  .section-body{display:none;position:relative;padding:6px 12px 16px 30px;}
+  .section-body.open{display:block;}
+  .section-body::before{
+    content:''; position:absolute; left:14px; top:2px; bottom:10px; width:2px; background:var(--margin); opacity:.4;
+  }
+
+  .topic{border-top:1px dashed var(--rule); padding:9px 4px 9px 8px;}
+  .topic:first-child{border-top:none;}
+  .topic-head{display:flex;align-items:center;gap:8px;cursor:pointer;padding:5px 2px;}
+  .topic-head .tri{font-size:9.5px;color:var(--ink-soft);transition:transform .2s; flex-shrink:0;}
+  .topic-head.open .tri{transform:rotate(90deg);}
+  .topic-head .tname{font-weight:600;font-size:14.5px;flex:1;font-family:'Fraunces',serif;}
+  .topic-head .tcount{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+  .seal-badge{
+    font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--r3);
+    background:var(--r3-bg);padding:2px 7px;border-radius:3px;font-weight:700;flex-shrink:0;
+  }
+  .mini-bar{height:5px;border-radius:3px;background:var(--rule-soft);margin:3px 4px 2px;overflow:hidden;}
+  .mini-bar i{display:block;height:100%;}
+
+  /* ---- revision stamp row (signature element) ---- */
+  .stamp-row{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    padding:10px 6px 12px 4px; margin:2px 0 6px; border-bottom:1px dashed var(--rule);
+  }
+  .stamp-caption{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .stamp-set{display:flex; gap:10px; flex-wrap:wrap;}
+  .stamp-btn{
+    width:42px;height:42px;border-radius:50%; flex-shrink:0;
+    border:2px solid var(--rule); background:#fff;
+    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11.5px;
+    color:#b7ae98; cursor:pointer; display:flex;align-items:center;justify-content:center;
+    transition:transform .12s ease; padding:0;
+  }
+  .stamp-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .stamp-btn:not(:disabled):hover{border-color:var(--gold); color:var(--gold);}
+  .stamp-btn.filled-r1{border:3px solid var(--r1); color:var(--r1); background:var(--r1-bg);
+    box-shadow:0 0 0 2px #fff inset;}
+  .stamp-btn.filled-r2{border:3px solid var(--r2); color:var(--r2); background:var(--r2-bg);
+    box-shadow:0 0 0 2px #fff inset;}
+  .stamp-btn.filled-r3{border:3px solid var(--r3); color:#fff; background:var(--r3);
+    box-shadow:0 2px 6px #a3312a4d;}
+
+  .micro-list{list-style:none;margin:0;padding:2px 4px 6px 6px;display:none;}
+  .micro-list.open{display:block;}
+  .micro-item{
+    border:1px solid var(--rule-soft); border-radius:6px; padding:9px 10px; margin:6px 0;
+    background:#fffdf9;
+  }
+  .micro-item.checked{background:#f3f9f5;border-color:#cfe3d6;}
+  .micro-row1{display:flex;align-items:flex-start;gap:9px;}
+  .micro-row1 input[type=checkbox]{margin-top:3px;width:17px;height:17px;accent-color:var(--done);cursor:pointer;flex-shrink:0;}
+  .micro-row1 label.mname{cursor:pointer;font-size:14px;line-height:1.4;flex:1;}
+  .micro-item.checked label.mname{color:#71917e;text-decoration:line-through;}
+  .flagbtn{
+    flex-shrink:0;cursor:pointer;font-size:14px;background:none;border:none;padding:2px 4px;
+    opacity:.35; line-height:1;
+  }
+  .flagbtn.active{opacity:1;}
+  .micro-extra{
+    display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--rule-soft);
+    font-family:'IBM Plex Sans',sans-serif; gap:8px; flex-wrap:wrap; align-items:center;
+  }
+  .micro-extra.open{display:flex;}
+  .micro-extra .field{display:flex;flex-direction:column;gap:3px;}
+  .micro-extra label.flbl{font-size:10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;}
+  .micro-extra input[type=date]{
+    font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;padding:5px 7px;border:1px solid var(--rule);
+    border-radius:4px;background:#fff;color:var(--ink);
+  }
+  .micro-extra input[type=text]{
+    font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;padding:5px 7px;border:1px solid var(--rule);
+    border-radius:4px;background:#fff;color:var(--ink);flex:1;min-width:160px;
+  }
+  .togglebtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:var(--ink-soft);cursor:pointer;
+    background:none;border:none;text-decoration:underline;padding:0;flex-shrink:0;
+  }
+  .revision-tag{
+    font-family:'IBM Plex Sans',sans-serif;font-size:10.5px;background:var(--r3-bg);color:var(--margin);
+    padding:2px 8px;border-radius:20px;flex-shrink:0;font-weight:600;
+  }
+  .remarks-preview{
+    font-family:'IBM Plex Sans',sans-serif;font-size:11.5px;color:#8a7a5a;margin-top:5px;
+    font-style:italic;
+  }
+  .loading{text-align:center;padding:40px;color:var(--ink-soft);font-family:'IBM Plex Sans',sans-serif;}
+  footer{text-align:center;font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#9c9280;padding:16px;}
+  .hidden{display:none !important;}
+
+  @media (max-width:480px){
+    .dossier::before{display:none;}
+    .dossier-top, .bar-outer, .stat-grid, .dossier-hint{padding-left:0;}
+  }
+  .sync-status-line{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft,#6b6785); text-align:center; margin:8px 0 0;}
+</style>
+<script src="gh-sync.js"></script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f0c29">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UPSC Tracker">
+</head>
+<body>
+<header>
+  <div class="fileno">GS Score Syllabus · Case File 01</div>
+  <h1>History</h1>
+  <div class="sub">UPSC Tracker 2026-27</div>
+</header>
+<div class="wrap">
+  <a class="backbtn" href="main.html">‹ All subjects</a>
+
+  <div class="dossier">
+    <div class="dossier-top">
+      <span class="disp" id="overallLabel">Loading…</span>
+      <span class="pct" id="overallPct"></span>
+    </div>
+    <div class="bar-outer"><div class="bar-inner" id="overallBar" style="width:0%"></div></div>
+
+    <div class="stat-grid">
+      <div class="stat-tile"><span class="stat-num" id="flagCount">0</span><span class="stat-lbl">Flagged</span></div>
+      <div class="stat-tile"><span class="stat-num" id="remarkCount">0</span><span class="stat-lbl">With remarks</span></div>
+      <div class="stat-tile"><span class="stat-num" id="sealedCount">0</span><span class="stat-lbl">Sealed 3×</span></div>
+      <div class="stat-tile"><span class="stat-num" id="passCount">0</span><span class="stat-lbl">Revision passes</span></div>
+    </div>
+    <div class="dossier-hint">Tap R1 → R2 → R3 on a topic each time you revise it. R2 unlocks after R1, R3 after R2.</div>
+
+    <div class="controls">
+      <button onclick="expandAll(true)">Expand all</button>
+      <button onclick="expandAll(false)">Collapse all</button>
+      <button onclick="toggleFlagged()" id="flagFilterBtn">🚩 Flagged only</button>
+      <button onclick="toggleRevision()" id="revFilterBtn">📌 Needs revision</button>
+      <button onclick="clearFilter()">Clear filters</button>
+      <button onclick="exportData()">⬇ Export</button>
+      <label class="filebtn">⬆ Import<input type="file" id="importFile" accept=".json"></label>
+      <button onclick="forceSyncNow()" id="forceSyncBtn">🔄 Force Sync</button>
+      <button onclick="resetProgress()" class="danger">Reset all</button>
+    </div>
+  </div>
+
+  <div class="sync-status-line" id="ghSyncBadge">☁️ Sync off</div>
+
+  <div class="search-wrap">
+    <label class="search-lbl">SEARCH FILE</label>
+    <input class="searchbox" id="searchBox" type="text" placeholder="Search topics or subtopics…">
+  </div>
+
+  <div id="app"><div class="loading">Loading tracker…</div></div>
+</div>
+<footer>Progress saved automatically in this browser (localStorage) · Export regularly as backup.</footer>
+<script>
+const HISTORY_DATA = [
+{name:"Ancient History", color:"var(--ancient)", topics:[
+  {name:"Pre Historic Cultures in India", items:["Sources of Pre History","Periodization of Indian Pre History","Stone Age","Palaeolithic (2 million BC – 10,000 BC)","Mesolithic (10,000 BC – 8,000 BC)","Neolithic (8000 BC – 4000 BC)","Chalcolithic Age (4000 BC – 1500 BC)","Iron Age (1500 BC-200 BC)","Impact of Iron"]},
+  {name:"Pastoral & Farming Communities", items:["Neolithic Phase","Chalcolithic Phase","Early Iron Phase","Geographical Distribution and Characteristics"]},
+  {name:"Indus Valley Civilization", items:["Harappan civilisation or Indus Valley Civilisation","Major Cities Town Planning","Harappan Internal & Foreign Trade","Agriculture","Domestication of animals","Crafts","Weights and Measures","Script and Language","Harappan Society","Harappan Religion","Harappan Economy","Harappan Burial System","Harappan Art & Architecture","Decline of Harappan Culture"]},
+  {name:"Vedic Society", items:["Original Home of Aryans","Features of Aryan Culture","Vedic Texts & Upanishad","Sources for Reconstructing Vedic Society and Culture","Geography of the Rig Vedic Period & later Vedic Phases","Economic Conditions","Political Organisation and Evolution of Monarchy","Social Organisation and Varna System","Religion and Thought"]},
+  {name:"Pre Mauryan-Period", items:["Age of 2nd Urbanisation","Formation of states","The Sixteen Mahajanapadas","Gana Sangha or Republics","Rise of urban centres","Evolution of Coins","Haryanka dynasty","Shishunaga dynasty","Nanda dynasty"]},
+  {name:"Growth of Jainism & Buddhism", items:["Jainism","Buddhism"]},
+  {name:"The Mauryan Empire", items:["Chandragupta and Bindusara","The Arthasastra","Megasthenes","Ashoka and His Successors","Ashoka's Inscriptions and Sites","Ashoka's Dhamma","Mauryan Administration, Economy, Society and Art","Decline of Maurya","Cultural History during the Maurya Age"]},
+  {name:"Post-Mauryan India (BC 200-AD 300)", items:["Arrival of Indo-Greeks, Shakas, Parthians & Kushana","Commercial Contacts with the Outside World","Satavahanas and Other Indigenous Dynasties","Society: Evolution of Jatis","Sangam Texts and Society","Schools of Art: Gandhara, Mathura, Amravati"]},
+  {name:"Imperial Guptas", items:["Sources of Gupta Rule","Political history of Guptas","Fa-hien Arrival","Gupta Administration","Development of Art & Culture","Gupta Empire: Period of Golden Age","Economic Conditions","Urban centres in Gupta period","Societal changes during Gupta Period"]},
+  {name:"Harshavardana", items:["Sources for Harsha's Period","Early life of Harsha","Harsha's Administration","Important Officials of the empire","Economy under Harsha","Huen Tsang Arrival","Society","Religion"]},
+  {name:"India's Contacts with Rest of Asia", items:["Propagation of Buddhism abroad","India's contacts with Roman empire","Trade and Chinese silk route","Reign of Kanishka","Spread of Indian culture to SE Asia"]},
+  {name:"Sangam Period (South Indian Dynasties)", items:["Sangam Literature","South Indian Dynasties: Cholas","South Indian Dynasties: Cheras","South Indian Dynasties: Pandyas","Sangam Polity, Society and Culture","Economy of Sangam Period","Foreign Dynasties","Commercial Contacts with the Outside World","Schools of Art"]}
+]},
+{name:"Medieval History", color:"var(--medieval)", topics:[
+  {name:"Major Dynasties (750-1200) of Early Medieval India", items:["The Pratiharas (8th–10th Century)","The Palas (8th–11th Century)","The Tripartite Conflict","The Senas (11th–12th Century)","The Rajaputas","Pallavas","Chalukyas","Rashtrakutas","Indian Feudalism","Administration","Society and Culture","Economy and the decline of Trade","Regional Kingdoms - Bengal, Kashmir, Jaunpur and Cultural History"]},
+  {name:"Cholas and Other South Indian Kingdoms", items:["Chola Rulers and Political History","Chola Administration","Socio-Economic Life","Education and Literature","The Cheras (9th–12th Century)","The Yadavas (12th–13th Century)","Contact with South-East Asia"]},
+  {name:"Early Muslim Invasions", items:["The Arab Conquest of Sindh","Mahmud of Ghazni","Muhammad Ghori"]},
+  {name:"The Delhi Sultanate (1206-1526 AD)", items:["Slave Dynasty","Khalji Dynasty (1290-1320 AD)","Tughlaq Dynasty (1320-1414 AD)","Provincial Kingdoms and Resistance by Indian Chiefs","Sayyid Dynasty","Lodi Dynasty","Attacks by Mongols and other Turks","Administration","Economy","Urbanization","Society and Culture","Scientific Knowledge and legal System","Challenges leading to the decline of the Sultanate"]},
+  {name:"Vijayanagar Empire", items:["Sources","Political History","Administration","Social and Cultural Life","Economic Condition","Conflicts with the Bahmani Kingdom","Travellers of the Period 1200 AD to 1600 AD"]},
+  {name:"Central Asian Politics and the Advance of Babur towards India", items:["The Timurids","The Timurid-Uzbek","Uzbek-Iran Conflict and Babur","Babur's Advance towards India"]},
+  {name:"Struggle for Empire in North India (Afghans, Rajputs, Mughals)", items:["Struggle between Ibrahim Lodi and Babur — Battle of Panipat","Babur's problems after the Battle of Panipat","Struggle with Rana Sanga","Problems of the Eastern Areas and the Afghans","Babur's Contribution and Significance of his Advent into India"]},
+  {name:"Struggle for Empire in North India (Humayun)", items:["Humayun and the Afghans","Early Activities of Humayun & Tussle with Bahadur Shah","The Gujarat Campaign","The Bengal Campaign and Struggle with Sher Khan"]},
+  {name:"The Establishment of the North Indian Empire", items:["The Surs dynasty","Sher Shah's Early Life","Social and Political Background of Bihar and Rise of Sher Shah","The Sur Empire (1540-56)","Contributions of Sher Shah"]},
+  {name:"Consolidation and Expansion of the Empire - Akbar", items:["Conflict with the Afghans - Hemu","Struggle with the Nobility","Regency; Revolt of Uzbek Nobles","Early Expansion (1560-76) - Malwa, Garh-Katanga, Rajasthan, Gujarat, Eastern India","Relations with the Rajputs - Composite Ruling Class","Rebellions and Further Expansion in the North West"]},
+  {name:"State and Government under Akbar", items:["Akbar's Concept of Suzerainty","Structure of Government - Vikalat, Central & Provincial Ministries","Government, District and Local Government","Working of Government - Ruler, Land-Revenue, Dahsala System, Mansabdari","System and the Army"]},
+  {name:"Akbar's Religious Views", items:["Relations with the Ulama and Social Reforms","The Early Phase (1556-73)","The Second Phase (1573-80) - Ibadat Khana","Debates - the Mahzar - Breach with Orthodox","Ulama - Re-organisation of Madadd-i-Maash Grants","Third/Final Phase - Din-i-Ilahi – State","Policies & Religious Toleration"]},
+  {name:"The Deccan and the Mughals (Upto 1657)", items:["The Deccani States upto 1595","Mughal Advance towards the Deccan","Mughal Conquest of Berar, Khandesh, parts of Ahmadnagar","Rise of Malik Ambar & Frustration of Mughal Consolidation (1601-27)","Extinction of Ahmadnagar; Suzerainty by Bijapur and Golconda","Shah Jahan and the Deccan (1636-57)","Cultural Contribution of the Deccani States"]},
+  {name:"Foreign Policy of the Mughals", items:["Akbar and the Uzbeks","The Question of Qandahar and Relations with Iran","Shah Jahan's Balkh Campaign","Mughal-Persian Relations - the Last Phase"]},
+  {name:"India in the First Half of the Seventeenth Century", items:["Jahangir's Accession - his Early Difficulties","Territorial Consolidation - Mewar, East India and Kangra","Nur Jahan, and the Nur Jahan 'Junta'","The Rebellions of Shah Jahan & coup de main of Mahabat Khan","Jahangir as a Ruler","State and Religion in the First Half of the 17th Century","Shah Jahan - Consolidation and Expansion of the Empire","Evolution of the Mughal Ruling Class and the Mansabdari System"]},
+  {name:"Aurangzeb - Religious Policies, North India and the Rajputs", items:["War of Succession","Religious Policy: First Phase (1658-79)","Reforms and Puritanical Measures","Temples, Jizyah; Second Phase (1679-1707)","Territorial Consolidation and Expansion - North India","Popular Revolts - Jats, Satnamis, Afghans and Sikhs","Breach with Marwar and Mewar"]},
+  {name:"Climax and Crisis of the Mughal Empire, the Marathas and the Deccan", items:["Rise of the Marathas - Early reign of Shivaji","Treaty of Purandar - the Agra Visit","Shivaji's Swarajya - Administration and Achievements","Aurangzeb and the Deccani States (1658-87)","Marathas and the Deccan (1687-1707)","Assessment of Aurangzeb and the Jagirdari Crisis"]},
+  {name:"Society-Structure and Growth", items:["Rural Society","Towns and Town Life","Artisans and Master-Craftsmen","Women","Servants and Slaves","Standard of Living","The Ruling Classes - Nobility, Rural Gentry","The Middle Strata","The Commercial Classes"]},
+  {name:"Economic Life-Patterns and Prospects", items:["Inland Trade","Overseas Trade - Role of Foreign Trading Companies","Position of Indian Merchants over-Land Trade","The Mughal State and Commerce","Trend of India's Economy - First Half of 18th Century"]},
+  {name:"Religion, Fine Arts, Science and Technology", items:["Religion - Hindu, Sikh, Islam","Fine Arts - Architecture, Painting, Language & Literature, Music","Science and Technology"]},
+  {name:"Northern India in the First Half of the Eighteenth Century", items:["Bahadur Shah I and the Beginning of the Struggle","For Wizarat - Rajput Affairs, Marathas and the Deccan","Struggle for 'New' Wizarat: Zulfiqar Khan and Jahandar Shah (1712-13)","The Sayyid Brothers' Struggle for 'New' Wizarat","The Sayyid 'New' Wizarat","The Wizarat of M. Amin Khan and Nizam-ul-Mulk","Rise of Regional States, Beginning of Foreign Invasions (1725-48)"]},
+  {name:"The Maratha Bid for Supremacy", items:["The Marathas and their Policy of Expansion","The Marathas and Nizam-ul-Mulk","The Maratha Advance into Gujarat and Malwa","The Maratha Advance into Doab and Punjab","First Phase (1741-52); Second Phase (1752-61)","Third Battle of Panipat"]}
+]},
+{name:"Modern History", color:"var(--modern)", topics:[
+  {name:"Scenario before 1857", items:["Later Mughals & their Decline","Regional powers in 18th Century","Advent of Europeans in India","The British conquest of India","Carnatic Wars","Battle of Plassey & Buxar","Anglo-Mysore War","Anglo Punjab War","British Administration before 1857","British Economic Policy"]},
+  {name:"Revolt of 1857", items:["Causes for revolt of 1857","Leaders of revolt of 1857","Suppression of revolt of 1857","Nature of revolt of 1857","Consequences of Revolt of 1857"]},
+  {name:"Early Nationalism", items:["Pre-Congress Organizations","Indian National Movement (1858-1905)","Early Nationalists and Swadeshi Movement","Government of India Act 1909","Home rule league movement"]},
+  {name:"The struggle for Swaraj", items:["Montague's statement – Aug 1917","Emergence of Gandhi – as a mass leader","Khilafat & Non-Cooperation Movement (NCM)","Swaraj Party","Revolutionary Terrorism Phase II (1920's)","Simon Commission and Nehru Report"]},
+  {name:"March towards Freedom", items:["Civil Disobedience Movement","Round Table Conference","Poona Pact","Government of India Act 1935","Formation of Congress Ministries","Tripuri Session – 1939","August Offer","Individual Satyagraha 1940-41"]},
+  {name:"Towards Achievement of Freedom", items:["Popular struggles in the princely states","2nd World War and Nationalist response"]},
+  {name:"Partition of India", items:["Rise of Communalism","Wavell Plan","Cabinet Mission Plan","Mountbatten Plan"]},
+  {name:"Trends during freedom struggle", items:["Indian Renaissance/Socio-Religious Movement","Civil Rebellions during British","Tribal Movements during British Period","Peasant's Movement during British Period","Working Class Movement (1850-1900)","Growth of communalism","Left and Communist trends in National Movement","Press and Education during British Period","Role of Women in Freedom Struggle","Governor Generals of India","Viceroys of India","Important Persons","Important Newspaper/Journals","Congress Sessions"]}
+]},
+{name:"Post Independence Consolidation", color:"var(--postind)", topics:[
+  {name:"Re-organisation & Integration of states", items:["Constitutional provisions related to State formation","Factors that lead to the merger of States","Accession of the princely states","Problems with J&K, Hyderabad and Junagarh","Accession of States under France and Portuguese","Accession of Sikkim","Rehabilitation of the Refugees","Federal crisis","Regional aspirations, insurgencies and areas of tension","Accommodation and national integration"]},
+  {name:"Linguistic Regionalism in India", items:["Constitutional position and language policy","Language and regionalism","Recent controversy due to rise of Hindi language"]},
+  {name:"Tribal Issue and Policy Consolidation", items:["Tribal Issues & Present Status","Tribal Policy consolidation"]},
+  {name:"Problem of Caste and Social Consolidation", items:["Caste practices in India","Ambedkar Movement","Constitutional provisions","Recent government initiatives for emancipation of Scheduled Castes","Issues of Manual Scavenging"]},
+  {name:"Communalism & Social Consolidation", items:["Secularism","Causes of Communalism in India","Consequences of the communalism and social consolidation"]},
+  {name:"Issue of Linguistic Minorities", items:["Operational Inefficiency","Government initiatives"]},
+  {name:"Overview of Economic Development Since Independence", items:["Planning in India"]},
+  {name:"Agriculture (Post-Independence)", items:["Journey through Five Year Plans","Land Reforms","Post Green Revolution Agricultural Issues","Agrarian Movements","Achievements in Agriculture since Independence","Recent Challenges"]},
+  {name:"Industry (Post-Independence)", items:["Industrial development since independence","Public sector since independence","Sectoral Development","Private Sector since Independence","Industrial Policy since Independence","Make in India"]},
+  {name:"New Economic Policy", items:["Impact of New Economic Policy"]},
+  {name:"Post-Independence Policy of Science and Technology", items:["India's Policy in the Field of Science and Technology","Institutional Framework for S&T Development","Science and Technology in Pre-Reform Period","Impact of Economic Reform on Science and Technology","New Policy Initiatives in S&T","Agenda of the Skill Training"]}
+]},
+{name:"World History", color:"var(--world)", topics:[
+  {name:"Beginning of Modern Age", items:["Disintegration of the Feudal System","Renaissance","Humanism","Art and Architecture","Literature","Science","Reformation","Explorations, Discovery, Trade","Colonization – Rise of Nation State","The English Revolution"]},
+  {name:"French Revolution", items:["Causes","The revolution in France","France under Napoleon","Impact of revolution","Significance of revolution"]},
+  {name:"Nationalism in Europe", items:["Rise of the nation-state system","Unification of Italy","Unification of Germany"]},
+  {name:"Colonialism and Imperialism", items:["Colonialism","The age of Imperialism (1870-1914)","Imperialism in Asia","Analysis of Colonialism"]},
+  {name:"Emergence of USA", items:["Foundation of American Colonies","The Independence of United States of America","The American Revolutionary War","Impact of American Revolution","Political Effects of the Revolution","American Revolution's influence on the French Revolution","US Civil War","Impact of Civil War on USA","Global Impact of US Civil War","Impact on India"]},
+  {name:"World War-I", items:["Major causes of the war","Course of the war","Analysis of major events of the war","Consequences of World War I","Aftermath of World War I","League of Nations"]},
+  {name:"Russian Revolution", items:["Major events in pre-revolution Russia","Causes","Course of revolution","Consequences","Aftermath of the war","Post-Lenin Russia"]},
+  {name:"Inter-War Years (1919 to 1939)", items:["The Great Depression - an economic perspective","Rise of Fascism in Italy","Rise of Nazism in Germany","Soviet Union (USSR)"]},
+  {name:"World War-II", items:["Foundations of the war","Course of the war","Aftermath of war","Analysis of the war","Decolonization phase"]},
+  {name:"Development In Middle East", items:["Democratic reforms in Middle East","Arab nationalism","Israel"]},
+  {name:"Cold War", items:["Reasons","Development of Cold War (1945-1953)","Extent of thaw after 1953","Nuclear Arms Race and the Cuban Missile Crisis (1962)"]},
+  {name:"Post Cold-War World", items:["Global issues since 1991","Integration of Europe","European integration – a timeline","Rise of global Islamic terrorism","Rise of China"]},
+  {name:"Communism, Socialism and Capitalism", items:["Capitalism (concept, types and example)","Communism (concept, types, example)","Relevance of capitalism in present era","Socialism"]}
+]},
+{name:"Indian Culture", color:"var(--culture)", topics:[
+  {name:"Sculptural Art in India", items:["Sculptures of Harappan Civilisation","Sculptures of Mauryan Age","Post-Mauryan Period Sculptures","Jain Sculptures","Buddhist Sculpture","Gupta Sculpture","Medieval School of Sculpture","Modern Indian Sculpture"]},
+  {name:"Architecture in Ancient India", items:["Harappan Period Architecture","Mauryan Architecture","Post-Mauryan Period & Gupta Period Architecture","Temples of Khajuraho","Temples of Odisha","Temples of Gwalior","Temples of Gujarat","Temples of Rajasthan","Temples of Bengal","Temples of Assam","Temples of Himachal Pradesh","Temples of Jammu and Kashmir","Pallava Period Architecture","Chola Period Architecture","Pandya Temples","Vijaynagar Period Architecture","Nayaka Temples","Temples of Kerala","Vesara Style Temple","Hoysala Style","Rashtrakuta Period Architecture"]},
+  {name:"Indo-Islamic Architecture", items:["Imperial Style Delhi Sultanate","Provincial Style","Mughal Style","Sikh Style of Architecture","Rajput Architecture"]},
+  {name:"Modern Architecture", items:["European Influence","Indo-Saracenic Architecture","Post-Independence Period"]},
+  {name:"Indian Paintings", items:["Tradition of Mural Paintings in India","Tradition of Miniature Paintings in India","Paintings in the Deccan","Rajput School of Painting","Pahari School of Painting","Miniature Painting in South India","Regional Paintings","Modern Paintings","Contemporary Paintings"]},
+  {name:"Pottery Tradition in India", items:["Ochre Coloured Pottery (OCP)","Black and Red Ware (BRW)","Painted Grey Ware (PGW)","Northern Black Polished Ware (NBPW)","Glazed and Unglazed Pottery"]},
+  {name:"Music in India", items:["Main Pillars of Indian Music","Forms of Indian Music","Musical Instruments","Institutions Related to Music"]},
+  {name:"Dances in India", items:["Concept of Dance in India","Concept of Ashta Nayika","Eight Classical Dance Forms in India","Folk Dances","Modern Dances"]},
+  {name:"Martial Arts in India", items:["Genesis of Martial Arts","Forms of Traditional Martial Arts"]},
+  {name:"Indian Theatre", items:["Classical Sanskrit Theatre","Regional Theatre","Modern Theatre","Renaissance of Indian Theatre"]},
+  {name:"Indian Puppetry", items:["String Puppets","Shadow Puppets","Rod Puppets","Glove puppets","Modern Puppetry","Tribal Puppetry"]},
+  {name:"Indian Cinema", items:["Cinema in India","History of Indian Cinema","Classification of Indian Cinema Film"]},
+  {name:"Religions in India", items:["Pre-Vedic Religion","Hinduism","Buddhism","Jainism","Sikhism","Islam","Christianity","Zoroastrianism","Judaism","Philosophy in India"]},
+  {name:"Bhakti & Sufi Movements", items:["Bhakti Movement","Vaishnava Acharyas: Metaphysical Foundation","Other Saints of Bhakti Movement","Maharashtra Dharma","Sufism"]},
+  {name:"Languages & Literature in India", items:["Sanskrit Literature","Pali Literature","Prakrit Literature","Tamil Literature","Telugu Literature","Malayalam Literature","Kannada Literature","Odia Literature","Assamese Literature","Bengali Literature","Gujarati Literature","Rajasthani Literature","Punjabi Literature","Marathi Literature","Hindi Literature","Persian Literature","Urdu Literature"]},
+  {name:"Miscellaneous Topics", items:["Indian Handicrafts","Indian Universities","Personalities Related to Culture","Places of Cultural Interest","Fairs and Festivals in India","Cultural Institutions in India","Awards and Honours Associated with Culture","The Calendar","The Eras","Science and Technology in Ancient India","UNESCO's List of Cultural Heritage in India","Legal Provisions Related to Protection and Promotion of Indian Culture and Heritage"]}
+]},
+{name:"Contemporary Issues (History & Culture)", color:"var(--contemp)", topics:[
+  {name:"Indian Art Heritage", items:["Coinage of India","The Legacy of Devadasi Tradition","Aadi Mahotsav & Empowerment of Tribal Communities","Preserving India's Cultural Heritage","The City of Dwarka and Indian Ancient Maritime Heritage","Rich Tradition of Indian Miniature Painting","Nataraja statue: sengol","Bronze art tradition from Indus valley to medieval times","Socio-Cultural Patterns and Practices of Pre-Historic age - Paintings and Potteries","Seals of Indus Valley","Inscription and Coin as source of History and Cultural Significance","Garba","Cham Lama Dance","Kolkali Dance","Pulikali Dance (Tiger Dance)"]},
+  {name:"Architecture (Contemporary Issues)", items:["Indian Temple Architecture - Enduring Legacy","Regional Styles - Rajputs, Kashmir, Bengal, Kalinga styles","Indo-Islamic architecture - the marvel of Medieval India 12AD-17th AD","Revamped 'Adopt a Heritage 2.0' Programme","National Mission for Cultural Mapping","JATAN: Virtual Museum Builder","Indian Antiquities"]},
+  {name:"Painting and Other Forms of Art", items:["Panamalai paintings (Tamil Nadu)","Cheriyal Scroll Painting","Mewar school of Painting","Gilgit Manuscripts","Ol Chiki Script","Phanigiri artefacts","Vajra Mushti Kalaga","Bagh print"]},
+  {name:"Religion and Philosophy", items:["Adi Shankaracharya & his Philosophy","Upanishads - Highest Point of Indian philosophical thoughts","Rise of heterodox Sects - Buddhism, Jainism and Ajivikas","New elements, Cults and Tantrism","Bhakti Movement and Saints","Brahmo Samaj","Ramakrishna Mission","Socio-Religious Reform Movements in 19th Century"]},
+  {name:"History through Eyes of Travellers", items:["Ayodhya's historical narratives","Chinese Pilgrim Travellers to India","Arab Travelers and Cultural Encounters"]},
+  {name:"Historical Sites/Places", items:["Keeladi Excavation","Juna Khatiya site","Chebrolu","Menhirs","Thoppikkallu or Hat stones","Sundargarh Natural Arch","Sisupalgarh","Chandraketugarh","Old Fort"]},
+  {name:"Important Cultural Issues/themes in News", items:["Kuli Language","Military Systems in Ancient India","Indentured Labourers","UNESCO'S 2023 Prix Versailles","Abhilekh Patal","Homo Naledi","Woman Odhuvar"]}
+]},
+{name:"Important Personalities in News", color:"var(--personal)", topics:[
+  {name:"Personalities", items:["Rabindranath Tagore","Mihir Bhoja","Rani Durgavati","Chhatrapati Shivaji Maharaj","Sir Syed Ahmed Khan","Maharishi Dayanand Saraswati","Sri Aurobindo Ghosh","Bhagwan Birsa Munda","Sri Alluri Sitarama Raju","Kazi Nazrul Islam","Raja Ravi Varma","Srimanta Sankaradeva","Ahilyabai Holkar (1725-1795)","Sree Narayan Guru (1856-1928)","Sachchidananda Sinha (1871-1950)","Swami Sahajanand Saraswati","Malati Mem (aka Mangri Orang)","Rukmini Lakshmipathi (1892-1951)","Ashfaqulla Khan (1900-1927)","Shri Ramalinga Swamigal"]}
+]}
+];
+
+const STORAGE_KEY = 'upsc-history-v1'; // { id: {...} } — micro items AND topic revision stamps share this blob
+let records = {};
+let sectionOpenState = {};
+let topicOpenState = {};
+let extraOpenState = {};
+let searchTerm = '';
+let flaggedOnly = false;
+let revisionFilter = false;
+
+function idFor(si, ti, ii){ return si+'-'+ti+'-'+ii; }
+function stampId(si, ti){ return 'trev-'+si+'-'+ti; }
+function today(){ return new Date().toISOString().slice(0,10); }
+
+function loadRecords(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    records = raw ? JSON.parse(raw) : {};
+  }catch(e){ records = {}; }
+}
+function saveRecords(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+  if(window.ghSync) window.ghSync.push(STORAGE_KEY, records);
+}
+
+async function forceSyncNow(){
+  const badge = document.getElementById('ghSyncBadge');
+  const btn = document.getElementById('forceSyncBtn');
+  if(!window.ghSync){ if(badge) badge.textContent='☁️ Sync not available'; return; }
+  if(btn) btn.disabled = true;
+  if(badge) badge.textContent = '☁️ Syncing…';
+  try{
+    // 1) push any local edits that were still queued/debounced
+    await window.ghSync.flushNow();
+    // 2) pull latest from the cloud (covers changes made on other devices)
+    const remote = await window.ghSync.pull(STORAGE_KEY);
+    if(remote){
+      records = Object.assign({}, records, remote);
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+      render();
+    }
+    if(badge) badge.textContent = '☁️ Synced ' + new Date().toLocaleTimeString();
+  }catch(e){
+    console.warn('[forceSyncNow] failed', e);
+    if(badge) badge.textContent = '☁️ Sync ERROR — check token';
+  }finally{
+    if(btn) btn.disabled = false;
+  }
+}
+function getRec(id){
+  return records[id] || {done:false, date:'', flag:false, remarks:''};
+}
+function setRec(id, patch){
+  records[id] = Object.assign(getRec(id), patch);
+  saveRecords();
+}
+function getStamp(id){
+  return records[id] || {r1:false, r1date:'', r2:false, r2date:'', r3:false, r3date:''};
+}
+function setStamp(id, patch){
+  records[id] = Object.assign(getStamp(id), patch);
+  saveRecords();
+}
+
+function toggleStamp(tid, level){
+  const rec = getStamp(tid);
+  if(level==='r1'){
+    if(rec.r1) setStamp(tid,{r1:false,r1date:'',r2:false,r2date:'',r3:false,r3date:''});
+    else setStamp(tid,{r1:true, r1date:today()});
+  } else if(level==='r2'){
+    if(!rec.r1) return;
+    if(rec.r2) setStamp(tid,{r2:false,r2date:'',r3:false,r3date:''});
+    else setStamp(tid,{r2:true, r2date:today()});
+  } else if(level==='r3'){
+    if(!rec.r2) return;
+    if(rec.r3) setStamp(tid,{r3:false,r3date:''});
+    else setStamp(tid,{r3:true, r3date:today()});
+  }
+  render();
+}
+
+function stampAngle(seed){
+  let h = 0;
+  for(let i=0;i<seed.length;i++) h = (h*31 + seed.charCodeAt(i)) | 0;
+  return (Math.abs(h) % 9) - 4; // -4..4 degrees, deterministic per topic+level
+}
+
+function buildStampRow(tid, trec){
+  const row = document.createElement('div');
+  row.className = 'stamp-row';
+
+  const cap = document.createElement('span');
+  cap.className = 'stamp-caption';
+  cap.textContent = 'Revision passes';
+  row.appendChild(cap);
+
+  const set = document.createElement('div');
+  set.className = 'stamp-set';
+
+  const levels = [
+    {key:'r1', label:'R1', dateKey:'r1date', unlocked:true},
+    {key:'r2', label:'R2', dateKey:'r2date', unlocked: !!trec.r1},
+    {key:'r3', label:'R3', dateKey:'r3date', unlocked: !!trec.r2}
+  ];
+
+  levels.forEach(lv=>{
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stamp-btn' + (trec[lv.key] ? (' filled-'+lv.key) : '');
+    btn.textContent = lv.label;
+    btn.disabled = !lv.unlocked;
+    if(trec[lv.key]){
+      btn.style.transform = 'rotate('+stampAngle(tid+lv.key)+'deg)';
+      btn.title = 'Revised on ' + (trec[lv.dateKey] || '—') + ' · tap to undo';
+    } else {
+      btn.title = lv.unlocked ? 'Mark this revision pass' : 'Complete the previous pass first';
+    }
+    btn.onclick = (e)=>{ e.stopPropagation(); toggleStamp(tid, lv.key); };
+    set.appendChild(btn);
+  });
+
+  row.appendChild(set);
+  return row;
+}
+
+function computeStats(sections){
+  let done=0, flagged=0, withRemarks=0, total=0, sealed=0, totalTopics=0, passes=0;
+  sections.forEach((sec,si)=>{
+    sec.topics.forEach((topic,ti)=>{
+      totalTopics++;
+      const trec = getStamp(stampId(si,ti));
+      if(trec.r1) passes++;
+      if(trec.r2) passes++;
+      if(trec.r3){ passes++; sealed++; }
+      topic.items.forEach((item,ii)=>{
+        total++;
+        const r = getRec(idFor(si,ti,ii));
+        if(r.done) done++;
+        if(r.flag) flagged++;
+        if(r.remarks && r.remarks.trim()) withRemarks++;
+      });
+    });
+  });
+  return {done, flagged, withRemarks, total, sealed, totalTopics, passes};
+}
+
+function matchesSearch(text){
+  if(!searchTerm) return true;
+  return text.toLowerCase().includes(searchTerm.toLowerCase());
+}
+
+function render(){
+  const SECTIONS = HISTORY_DATA;
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  SECTIONS.forEach((sec, si)=>{
+    let secDone=0, secTotal=0;
+    const topicNodes = [];
+
+    sec.topics.forEach((topic, ti)=>{
+      let tDone=0, tTotal=0;
+      const itemNodes = [];
+      const topicKey = si+'-'+ti;
+
+      topic.items.forEach((item, ii)=>{
+        const id = idFor(si,ti,ii);
+        const rec = getRec(id);
+        const fullText = topic.name + ' ' + item;
+        if(!matchesSearch(fullText)) return;
+        if(flaggedOnly && !rec.flag) return;
+
+        secTotal++; tTotal++;
+        if(rec.done){ tDone++; secDone++; }
+
+        const li = document.createElement('li');
+        li.className = 'micro-item' + (rec.done?' checked':'');
+
+        const row1 = document.createElement('div');
+        row1.className = 'micro-row1';
+
+        const cb = document.createElement('input');
+        cb.type='checkbox'; cb.checked=rec.done; cb.id='cb-'+id;
+        cb.onchange = ()=>{
+          const patch = {done: cb.checked};
+          if(cb.checked && !rec.date) patch.date = today();
+          setRec(id, patch);
+          render();
+        };
+
+        const lbl = document.createElement('label');
+        lbl.className='mname'; lbl.htmlFor='cb-'+id; lbl.textContent = item;
+
+        const flagBtn = document.createElement('button');
+        flagBtn.className = 'flagbtn' + (rec.flag?' active':'');
+        flagBtn.title = 'Flag for revision';
+        flagBtn.textContent = '🚩';
+        flagBtn.onclick = ()=>{ setRec(id,{flag: !rec.flag}); render(); };
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'togglebtn';
+        toggleBtn.textContent = extraOpenState[id] ? 'hide details' : 'date / remarks';
+        toggleBtn.onclick = ()=>{ extraOpenState[id] = !extraOpenState[id]; render(); };
+
+        row1.appendChild(cb); row1.appendChild(lbl);
+        if(rec.flag){
+          const tag = document.createElement('span');
+          tag.className='revision-tag'; tag.textContent='revise';
+          row1.appendChild(tag);
+        }
+        row1.appendChild(flagBtn);
+        row1.appendChild(toggleBtn);
+        li.appendChild(row1);
+
+        if(!extraOpenState[id] && rec.remarks && rec.remarks.trim()){
+          const prev = document.createElement('div');
+          prev.className='remarks-preview';
+          prev.textContent = '📝 ' + rec.remarks;
+          li.appendChild(prev);
+        }
+
+        const extra = document.createElement('div');
+        extra.className = 'micro-extra' + (extraOpenState[id]?' open':'');
+
+        const dateField = document.createElement('div');
+        dateField.className='field';
+        const dateLbl = document.createElement('label');
+        dateLbl.className='flbl'; dateLbl.textContent='Completed on';
+        const dateInp = document.createElement('input');
+        dateInp.type='date'; dateInp.value = rec.date || '';
+        dateInp.onchange = ()=> setRec(id,{date: dateInp.value});
+        dateField.appendChild(dateLbl); dateField.appendChild(dateInp);
+
+        const remField = document.createElement('div');
+        remField.className='field'; remField.style.flex='1'; remField.style.minWidth='180px';
+        const remLbl = document.createElement('label');
+        remLbl.className='flbl'; remLbl.textContent='Remarks';
+        const remInp = document.createElement('input');
+        remInp.type='text'; remInp.placeholder='e.g. revise NCERT pg 45, weak topic…';
+        remInp.value = rec.remarks || '';
+        remInp.onblur = ()=> setRec(id,{remarks: remInp.value});
+        remInp.onkeydown = (e)=>{ if(e.key==='Enter'){ remInp.blur(); render(); } };
+        remField.appendChild(remLbl); remField.appendChild(remInp);
+
+        extra.appendChild(dateField); extra.appendChild(remField);
+        li.appendChild(extra);
+
+        itemNodes.push(li);
+      });
+
+      if(itemNodes.length===0) return;
+
+      const tid = stampId(si,ti);
+      const trec = getStamp(tid);
+      const topicMastered = tTotal>0 && tDone===tTotal;
+      if(revisionFilter && !(topicMastered && !trec.r3)) return;
+
+      const topicDiv = document.createElement('div');
+      topicDiv.className='topic';
+      const tHead = document.createElement('div');
+      const isTopicOpen = !!topicOpenState[topicKey] || !!searchTerm || flaggedOnly || revisionFilter;
+      tHead.className='topic-head'+(isTopicOpen?' open':'');
+      tHead.onclick = ()=>{ topicOpenState[topicKey] = !isTopicOpen; render(); };
+
+      const tri = document.createElement('span'); tri.className='tri'; tri.textContent='▶';
+      const tname = document.createElement('span'); tname.className='tname'; tname.textContent=topic.name;
+      const tcount = document.createElement('span'); tcount.className='tcount'; tcount.textContent=tDone+'/'+tTotal;
+      tHead.appendChild(tri); tHead.appendChild(tname); tHead.appendChild(tcount);
+      if(trec.r3){
+        const seal = document.createElement('span'); seal.className='seal-badge'; seal.textContent='SEALED';
+        tHead.appendChild(seal);
+      }
+
+      const miniBarOuter = document.createElement('div'); miniBarOuter.className='mini-bar';
+      const miniBarInner = document.createElement('i');
+      miniBarInner.style.width = (tTotal? (100*tDone/tTotal):0)+'%';
+      miniBarInner.style.background = sec.color;
+      miniBarOuter.appendChild(miniBarInner);
+
+      topicDiv.appendChild(tHead);
+      topicDiv.appendChild(miniBarOuter);
+
+      if(isTopicOpen){
+        topicDiv.appendChild(buildStampRow(tid, trec));
+      }
+
+      const ul = document.createElement('ul');
+      ul.className='micro-list'+(isTopicOpen?' open':'');
+      itemNodes.forEach(n=>ul.appendChild(n));
+      topicDiv.appendChild(ul);
+
+      topicNodes.push(topicDiv);
+    });
+
+    if(topicNodes.length===0) return;
+
+    const secDiv = document.createElement('div'); secDiv.className='section';
+
+    const tab = document.createElement('div'); tab.className='section-tab';
+    tab.textContent = String(si+1).padStart(2,'0');
+    tab.style.background = sec.color;
+    secDiv.appendChild(tab);
+
+    const head = document.createElement('div');
+    const isSecOpen = !!sectionOpenState[si] || !!searchTerm || flaggedOnly || revisionFilter;
+    head.className='section-head'+(isSecOpen?' open':'');
+    head.style.background = sec.color;
+    head.onclick = ()=>{ sectionOpenState[si] = !isSecOpen; render(); };
+
+    const title = document.createElement('span'); title.className='title'; title.textContent=sec.name;
+    const count = document.createElement('span'); count.className='count'; count.textContent=secDone+'/'+secTotal;
+    const stri = document.createElement('span'); stri.className='tri'; stri.textContent='▶';
+    head.appendChild(stri); head.appendChild(title); head.appendChild(count);
+
+    const body = document.createElement('div');
+    body.className='section-body'+(isSecOpen?' open':'');
+    topicNodes.forEach(n=>body.appendChild(n));
+
+    secDiv.appendChild(head); secDiv.appendChild(body);
+    app.appendChild(secDiv);
+  });
+
+  if(app.children.length===0){
+    app.innerHTML = '<div class="loading">No topics match your search/filter.</div>';
+  }
+
+  const stats = computeStats(HISTORY_DATA);
+  const pct = stats.total? Math.round(100*stats.done/stats.total) : 0;
+  document.getElementById('overallLabel').textContent = 'History · '+stats.done+' / '+stats.total+' topics studied';
+  document.getElementById('overallPct').textContent = pct+'%';
+  document.getElementById('overallBar').style.width = pct+'%';
+  document.getElementById('flagCount').textContent = stats.flagged;
+  document.getElementById('remarkCount').textContent = stats.withRemarks;
+  document.getElementById('sealedCount').textContent = stats.sealed + '/' + stats.totalTopics;
+  document.getElementById('passCount').textContent = stats.passes;
+
+  document.getElementById('flagFilterBtn').classList.toggle('active', flaggedOnly);
+  document.getElementById('revFilterBtn').classList.toggle('active', revisionFilter);
+}
+
+function expandAll(state){
+  HISTORY_DATA.forEach((s,si)=>{
+    sectionOpenState[si]=state;
+    s.topics.forEach((t,ti)=>{ topicOpenState[si+'-'+ti]=state; });
+  });
+  render();
+}
+
+function toggleFlagged(){
+  flaggedOnly = !flaggedOnly;
+  if(flaggedOnly) revisionFilter = false;
+  render();
+}
+function toggleRevision(){
+  revisionFilter = !revisionFilter;
+  if(revisionFilter) flaggedOnly = false;
+  render();
+}
+function clearFilter(){
+  flaggedOnly = false;
+  revisionFilter = false;
+  searchTerm = '';
+  document.getElementById('searchBox').value = '';
+  render();
+}
+
+function resetProgress(){
+  if(!confirm('Reset ALL progress (checks, dates, flags, remarks, revision stamps) for History?')) return;
+  records = {};
+  saveRecords();
+  render();
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(records, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'upsc-history-progress.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('importFile').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt){
+    try{
+      const imported = JSON.parse(evt.target.result);
+      records = Object.assign({}, records, imported);
+      saveRecords();
+      render();
+      alert('Progress imported successfully.');
+    }catch(err){
+      alert('Invalid file. Could not import.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+document.getElementById('searchBox').addEventListener('input', function(e){
+  searchTerm = e.target.value.trim();
+  render();
+});
+
+(async function init(){
+  loadRecords();
+  
+  // Pull from cloud FIRST before rendering
+  if(window.ghSync){
+    const remote = await window.ghSync.pull(STORAGE_KEY);
+    if(remote){
+      records = Object.assign({}, records, remote);
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+    }
+  }
+  
+  // NOW render with merged data
+  render();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('service-worker.js').then((reg)=>{
+      // Always ask for the latest service-worker.js right away, so an
+      // update deployed on the server is picked up on next visit instead
+      // of silently sitting there until the browser feels like checking.
+      reg.update().catch(()=>{});
+      // If a new SW takes over control (after update), reload once so
+      // the page is served fresh content instead of a stale cached shell.
+      let refreshed = false;
+      navigator.serviceWorker.addEventListener('controllerchange', ()=>{
+        if(refreshed) return;
+        refreshed = true;
+        window.location.reload();
+      });
+    }).catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

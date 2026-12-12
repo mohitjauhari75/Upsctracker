@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Environment & Ecology — UPSC Syllabus Tracker 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#e8e2d0; --paper-deep:#ddd5bc; --card:#f8f5eb; --card-soft:#f2ede0;
+    --ink:#211d17; --ink-soft:#6d6554; --rule:#cfc5a9; --rule-soft:#e0d8c2;
+    --margin:#3b7a4a; --gold:#b6873c;
+    --r1:#bd8329; --r1-bg:#fbf3e2; --r2:#2c6b73; --r2-bg:#e9f3f2; --r3:#a3312a; --r3-bg:#fdeceb;
+    --done:#3d7a52; --flagred:#a8402d;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper); color:var(--ink);
+    background-image: radial-gradient(circle at 1px 1px, #00000009 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+  h1,h2,.disp{ font-family:'Fraunces',serif; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+
+  header{
+    padding:20px 16px 16px; text-align:center; position:sticky; top:0; z-index:5;
+    background:linear-gradient(180deg,#f2ede0,#e8e2d0);
+    border-bottom:1px solid var(--rule);
+    box-shadow:0 0 0 3px var(--paper), 0 3px 0 var(--margin), 0 4px 8px #0000000f;
+  }
+  header .fileno{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em;
+    color:var(--margin); text-transform:uppercase; font-weight:700;
+  }
+  header h1{ margin:4px 0 2px; font-size:clamp(24px,6vw,34px); font-weight:700; font-style:italic;}
+  header .sub{ font-family:'IBM Plex Sans',sans-serif; font-size:12.5px; color:var(--ink-soft); }
+
+  .wrap{max-width:900px;margin:0 auto;padding:16px 14px 70px;}
+
+  .backbtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;border:1px solid var(--rule);
+    background:var(--card);padding:7px 14px;border-radius:3px;cursor:pointer;color:var(--ink-soft);
+    margin-bottom:16px; display:inline-block; text-decoration:none;
+  }
+  .backbtn:hover{background:var(--card-soft); color:var(--ink);}
+
+  .dossier{
+    position:relative; background:var(--card); border:1px solid var(--rule); border-radius:4px;
+    padding:20px 20px 16px; margin:0 0 18px; box-shadow:0 3px 10px #00000012;
+  }
+  .dossier::before{
+    content:''; position:absolute; left:14px; top:14px; width:8px; height:8px; border-radius:50%;
+    background:var(--paper); box-shadow: 0 22px 0 var(--paper), 0 44px 0 var(--paper);
+  }
+  .dossier-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap; padding-left:26px; margin-bottom:10px;}
+  .dossier-top .disp{font-size:17px;font-weight:600;}
+  .dossier-top .pct{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:var(--gold);}
+  .bar-outer{height:8px;border-radius:5px;background:var(--rule-soft);overflow:hidden;margin-left:26px;}
+  .bar-inner{height:100%;background:linear-gradient(90deg,var(--gold),#dcae5f);transition:width .3s;}
+
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px;
+    margin:16px 0 4px; padding-left:26px;
+  }
+  .stat-tile{background:var(--card-soft); border:1px solid var(--rule-soft); border-radius:4px; padding:8px 10px;}
+  .stat-num{display:block; font-family:'IBM Plex Mono',monospace; font-size:17px; font-weight:700;}
+  .stat-lbl{display:block; font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-top:2px;}
+
+  .dossier-hint{ font-style:italic; font-size:12px; color:var(--ink-soft); margin:12px 0 2px; padding-left:26px; }
+
+  .controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:8px; margin-top:14px;}
+  .controls button, .controls label.filebtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;font-weight:600;border:1px solid var(--rule);
+    background:#fff;padding:8px 8px;border-radius:4px;cursor:pointer;color:var(--ink);text-align:center;
+  }
+  .controls button:hover, .controls label.filebtn:hover{background:var(--card-soft); border-color:var(--gold);}
+  .controls button.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .controls button.danger{color:var(--margin); border-color:#e6c3ba;}
+  .controls button.danger:hover{background:var(--r3-bg);}
+  .controls input[type=file]{display:none;}
+
+  .search-wrap{margin:0 0 16px;}
+  .search-lbl{ font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--ink-soft); display:block;margin-bottom:5px; }
+  .searchbox{
+    width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:14px;padding:10px 12px;
+    border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);
+  }
+  .searchbox:focus{outline:2px solid var(--gold); outline-offset:1px;}
+
+  .section{ position:relative; margin:26px 0 16px; border-radius:0 4px 4px 4px; overflow:visible; border:1px solid var(--rule); background:var(--card); box-shadow:0 2px 8px #00000010;}
+  .section-tab{ position:absolute; top:-15px; left:14px; font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:11px; color:#fff; padding:3px 10px; border-radius:4px 4px 0 0; letter-spacing:.05em; }
+  .section-head{ display:flex;align-items:center;gap:10px;padding:15px 16px 14px;cursor:pointer; color:#fff; user-select:none; border-radius:0 4px 0 0; }
+  .section-head .tri{font-size:11px;transition:transform .2s; flex-shrink:0;}
+  .section-head.open .tri{transform:rotate(90deg);}
+  .section-head .title{font-size:16px;font-weight:600;flex:1;font-family:'Fraunces',serif;letter-spacing:.2px;}
+  .section-head .count{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:#ffffff30;padding:3px 9px;border-radius:20px;}
+  .section-body{display:none;position:relative;padding:6px 12px 16px 30px;}
+  .section-body.open{display:block;}
+  .section-body::before{ content:''; position:absolute; left:14px; top:2px; bottom:10px; width:2px; background:var(--margin); opacity:.4; }
+
+  .topic{border-top:1px dashed var(--rule); padding:9px 4px 9px 8px;}
+  .topic:first-child{border-top:none;}
+  .topic-head{display:flex;align-items:center;gap:8px;cursor:pointer;padding:5px 2px;}
+  .topic-head .tri{font-size:9.5px;color:var(--ink-soft);transition:transform .2s; flex-shrink:0;}
+  .topic-head.open .tri{transform:rotate(90deg);}
+  .topic-head .tname{font-weight:600;font-size:14.5px;flex:1;font-family:'Fraunces',serif;}
+  .topic-head .tcount{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+  .seal-badge{ font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--r3); background:var(--r3-bg);padding:2px 7px;border-radius:3px;font-weight:700;flex-shrink:0; }
+  .mini-bar{height:5px;border-radius:3px;background:var(--rule-soft);margin:3px 4px 2px;overflow:hidden;}
+  .mini-bar i{display:block;height:100%;}
+
+  .stamp-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 6px 12px 4px; margin:2px 0 6px; border-bottom:1px dashed var(--rule); }
+  .stamp-caption{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; color:var(--ink-soft); text-transform:uppercase; }
+  .stamp-set{display:flex; gap:10px; flex-wrap:wrap;}
+  .stamp-btn{
+    width:42px;height:42px;border-radius:50%; flex-shrink:0; border:2px solid var(--rule); background:#fff;
+    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11.5px; color:#b7ae98; cursor:pointer;
+    display:flex;align-items:center;justify-content:center; transition:transform .12s ease; padding:0;
+  }
+  .stamp-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .stamp-btn:not(:disabled):hover{border-color:var(--gold); color:var(--gold);}
+  .stamp-btn.filled-r1{border:3px solid var(--r1); color:var(--r1); background:var(--r1-bg); box-shadow:0 0 0 2px #fff inset;}
+  .stamp-btn.filled-r2{border:3px solid var(--r2); color:var(--r2); background:var(--r2-bg); box-shadow:0 0 0 2px #fff inset;}
+  .stamp-btn.filled-r3{border:3px solid var(--r3); color:#fff; background:var(--r3); box-shadow:0 2px 6px #a3312a4d;}
+
+  .micro-list{list-style:none;margin:0;padding:2px 4px 6px 6px;display:none;}
+  .micro-list.open{display:block;}
+  .micro-item{ border:1px solid var(--rule-soft); border-radius:6px; padding:9px 10px; margin:6px 0; background:#fffdf9; }
+  .micro-item.checked{background:#f3f9f5;border-color:#cfe3d6;}
+  .micro-row1{display:flex;align-items:flex-start;gap:9px;}
+  .micro-row1 input[type=checkbox]{margin-top:3px;width:17px;height:17px;accent-color:var(--done);cursor:pointer;flex-shrink:0;}
+  .micro-row1 label.mname{cursor:pointer;font-size:14px;line-height:1.4;flex:1;}
+  .micro-item.checked label.mname{color:#71917e;text-decoration:line-through;}
+  .flagbtn{ flex-shrink:0;cursor:pointer;font-size:14px;background:none;border:none;padding:2px 4px; opacity:.35; line-height:1; }
+  .flagbtn.active{opacity:1;}
+  .micro-extra{ display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--rule-soft); font-family:'IBM Plex Sans',sans-serif; gap:8px; flex-wrap:wrap; align-items:center; }
+  .micro-extra.open{display:flex;}
+  .micro-extra .field{display:flex;flex-direction:column;gap:3px;}
+  .micro-extra label.flbl{font-size:10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;}
+  .micro-extra input[type=date]{ font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;padding:5px 7px;border:1px solid var(--rule); border-radius:4px;background:#fff;color:var(--ink); }
+  .micro-extra input[type=text]{ font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;padding:5px 7px;border:1px solid var(--rule); border-radius:4px;background:#fff;color:var(--ink);flex:1;min-width:160px; }
+  .togglebtn{ font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:var(--ink-soft);cursor:pointer; background:none;border:none;text-decoration:underline;padding:0;flex-shrink:0; }
+  .revision-tag{ font-family:'IBM Plex Sans',sans-serif;font-size:10.5px;background:var(--r3-bg);color:var(--flagred); padding:2px 8px;border-radius:20px;flex-shrink:0;font-weight:600; }
+  .remarks-preview{ font-family:'IBM Plex Sans',sans-serif;font-size:11.5px;color:#8a7a5a;margin-top:5px; font-style:italic; }
+  .loading{text-align:center;padding:40px;color:var(--ink-soft);font-family:'IBM Plex Sans',sans-serif;}
+  footer{text-align:center;font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#9c9280;padding:16px;}
+  .sync-status-line{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft,#6b6785); text-align:center; margin:8px 0 0;}
+</style>
+<script src="gh-sync.js"></script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f0c29">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UPSC Tracker">
+</head>
+<body>
+<header>
+  <div class="fileno">GS Score Syllabus · Case File 04</div>
+  <h1>Environment & Ecology</h1>
+  <div class="sub">UPSC Tracker 2026-27</div>
+</header>
+<div class="wrap">
+  <a class="backbtn" href="main.html">‹ All subjects</a>
+
+  <div class="dossier">
+    <div class="dossier-top">
+      <span class="disp" id="overallLabel">Loading…</span>
+      <span class="pct" id="overallPct"></span>
+    </div>
+    <div class="bar-outer"><div class="bar-inner" id="overallBar" style="width:0%"></div></div>
+
+    <div class="stat-grid">
+      <div class="stat-tile"><span class="stat-num" id="flagCount">0</span><span class="stat-lbl">Flagged</span></div>
+      <div class="stat-tile"><span class="stat-num" id="remarkCount">0</span><span class="stat-lbl">With remarks</span></div>
+      <div class="stat-tile"><span class="stat-num" id="sealedCount">0</span><span class="stat-lbl">Sealed 3×</span></div>
+      <div class="stat-tile"><span class="stat-num" id="passCount">0</span><span class="stat-lbl">Revision passes</span></div>
+    </div>
+    <div class="dossier-hint">Tap R1 → R2 → R3 on a topic each time you revise it. R2 unlocks after R1, R3 after R2.</div>
+
+    <div class="controls">
+      <button onclick="expandAll(true)">Expand all</button>
+      <button onclick="expandAll(false)">Collapse all</button>
+      <button onclick="toggleFlagged()" id="flagFilterBtn">🚩 Flagged only</button>
+      <button onclick="toggleRevision()" id="revFilterBtn">📌 Needs revision</button>
+      <button onclick="clearFilter()">Clear filters</button>
+      <button onclick="exportData()">⬇ Export</button>
+      <label class="filebtn">⬆ Import<input type="file" id="importFile" accept=".json"></label>
+      <button onclick="forceSyncNow()" id="forceSyncBtn">🔄 Force Sync</button>
+      <button onclick="resetProgress()" class="danger">Reset all</button>
+    </div>
+  </div>
+
+  <div class="sync-status-line" id="ghSyncBadge">☁️ Sync off</div>
+
+  <div class="search-wrap">
+    <label class="search-lbl">SEARCH FILE</label>
+    <input class="searchbox" id="searchBox" type="text" placeholder="Search topics or subtopics…">
+  </div>
+
+  <div id="app"><div class="loading">Loading tracker…</div></div>
+</div>
+<footer>Progress saved automatically in this browser (localStorage) · Export regularly as backup.</footer>
+<script>
+const MODULE_DATA = [
+{name:"Ecology & Ecosystem Dynamics", color:"#2d6b4f", topics:[
+  {name:"Ecology Basics", items:["Types of Ecology", "Ecological Hierarchy", "Scope of Ecology", "Habitat & Ecological Niche", "Ecological Principles", "Ecological Community", "Structure and Characteristics of a Community", "Stratification", "Ecotones", "Ecological Dominance", "Seasonal and Diurnal Fluctuation", "Periodicity", "Turnover", "Interdependence", "Ecological Succession", "Types and Process of Succession", "Climax Community", "Range of Tolerance", "Difference between Ecology, Environment and Ecosystem"]},
+  {name:"Ecosystem and its dynamics", items:["Ecosystem Definitions", "Functions and Properties of Ecosystem", "The Structure/Components of Ecosystem", "Abiotic Components", "Biotic Components", "Ecosystem Dynamics", "Flow of Energy in Ecosystem", "Trophic Levels", "Food Chain", "Types & Significance of Food Chain", "Food Web", "Models for Energy Flow", "Ecological Productivity", "Deep vs Shallow Ecology", "Biomagnifications", "Ecological Pyramid", "Biological Control", "Organic Farming"]}
+]},
+{name:"Biogeochemical Cycles & Biomes", color:"#3d7a52", topics:[
+  {name:"Biogeochemical Cycles", items:["Types of Biogeochemical Cycle", "Carbon Cycle", "Nitrogen Cycle", "Phosphorus Cycle", "Sulphur Cycle"]},
+  {name:"Biomes", items:["Forest, Grassland, Mountain, and Desert Ecosystems Biome", "Grasslands", "Tundra", "Deserts", "Thar desert", "Mountain biome"]},
+  {name:"Aquatic Life Zones", items:["Ocean, Rivers, Lakes, and Wetlands", "Aquatic ecosystems", "Basic facts about the ocean", "Importance of the ocean", "Zones of the ocean", "Marine life", "Coral reefs", "Coral reefs in India", "Conserving coral reefs", "Mangroves", "Mangroves in India", "Freshwater in India", "Importance of lakes", "National Lake Conservation Plan", "Wetlands and their importance", "Ramsar Convention", "Ramsar Sites", "Montreux Record", "Extent and distribution of wetlands in India", "Conserving the wetlands of India"]}
+]},
+{name:"Biodiversity Basics & Conservation", color:"#427a7a", topics:[
+  {name:"Biodiversity Basics", items:["Important kinds of biodiversity", "Degree of diversity in an ecosystem", "Endemic species", "Keystone species", "Indicator species", "Invasive species", "Allopatric and sympatric speciation", "Bioinformatics", "Biodiversity distribution", "Megadivers Countries", "Uses and values of biodiversity", "State of global biodiversity", "Threats to biodiversity", "Biodiversity Hotspots", "Eco-regions", "Role of traditional knowledge in biodiversity", "Biopiracy", "Extinction of species", "Mass extinction", "IUCN's classification scheme", "IUCN Red-List of Threatened Species"]},
+  {name:"Biodiversity Conservation", items:["Ex-situ and in-situ conservation", "Seed banks", "Zoos in biodiversity conservation", "Botanical gardens", "Protected areas", "State of protected areas in the world", "UNESCO Man and the Biosphere Program (MAB)", "Characteristics of biosphere reserves", "International agreements for biodiversity conservation", "Convention on Biological Diversity", "Cartagena Protocol", "Nagoya Protocol", "Aichi Biodiversity Targets", "Important Coastal and Marine Biodiversity Areas of India", "Important Bird Areas (IBAs) of India", "Global Tiger Initiative", "Project Tiger", "Project Elephant", "Indian Rhino Vision", "Recovery Programme for Critically Endangered Species", "Use of indigenous knowledge for conserving biodiversity", "Seed village"]}
+]},
+{name:"Human Impact & Environmental Degradation", color:"#a85c32", topics:[
+  {name:"Effect of Human Activities", items:["Effect of Modern Agriculture on Environment", "Effect of Housing on Environment", "Effect of Power Generation on Environment", "Effect of River Valley Projects on Environment", "Effect of Mining on Environment", "Effect of Transportation Activities on Environment", "Effect of Tourism on Environment", "Water Resource degradation", "Water Cycle (Hydrological Cycle)", "Availability and Quality Aspects (groundwater depletion)", "Water-borne and Water-induced Diseases", "Fluoride Problem in Drinking Water", "Arsenic Problem in Drinking Water"]},
+  {name:"Minerals & Environmental Degradation", items:["Mining and Environment", "Sensitivity of Select Ecosystems to Mining", "Impact of Mining", "Indirect Impact of Mining", "International Laws on Mining", "Main Act or Statute to regulate the impact of Indian Mining Sector"]},
+  {name:"Sustainable Development", items:["Sustainable Mining", "Principles of sustainability", "Measurement of Sustainability or Sustainable Ethics or Equitable Utilisation of Natural Resource", "Sustainable Lifestyle", "Challenges to Sustainable Development", "International Efforts to Achieve Sustainability"]}
+]},
+{name:"Pollution & Waste Management", color:"#a3492f", topics:[
+  {name:"Air & Water Pollution", items:["Sources, Effects and Control Measures of Air Pollution", "Classification of Air Pollutant", "Air Pollution Disasters", "Persistent Organic Pollutants", "National Ambient Air Quality", "Sources, Effects and Control Measures of Water Pollution", "Types of Water Pollutants", "Water Quality Standards", "Thermal Pollution (Sources, Effects, Control)"]},
+  {name:"Soil & Noise Pollution", items:["Sources, Effects and Control Measures of Soil Pollution or Land Degradation", "Noise Pollution"]},
+  {name:"Deforestation", items:["Causes of Deforestation", "Implications of Deforestation for Climate Change", "Consequences of Deforestation on Wildlife of India", "Impact of Deforestation on Indian Monsoon", "Impact of Deforestation on People", "Deforestation Leads to Water and Soil Resources Loss and Flooding", "Economical Impacts", "Strategies for Reducing Deforestation", "Government Programmes and Legislations for Conservation of Forests using People Participation", "Steps for Improving People Participation", "Use of Local Traditional Methods"]},
+  {name:"Waste Management", items:["Solid Waste, Hazardous Waste, E-Waste, Bio Medical Waste, Plastic Waste", "Methods for Waste Management", "Effects of Poor Waste Disposal", "Solid Waste Management Rules", "Hazardous Waste Management (HWM)"]}
+]},
+{name:"Coastal Ecosystem & EIA", color:"#3b6b82", topics:[
+  {name:"Coastal Ecosystem Management", items:["Mangroves: Salient features, Importance, threats, Legal and Regulatory Approaches for Protection", "Estuaries: Importance and Threats", "Coral Reefs: Geographical Conditions, Uses, Conservation", "Steps and Management of Coastal Ecosystem"]},
+  {name:"Environmental Impact Assessment (EIA)", items:["Government Body which Executes EIA", "Environmental Effects Analysed under EIA", "Process of EIA", "EIA Ruling 1984"]}
+]},
+{name:"Environmental Laws, Governance & Global Warming", color:"#5a6b5d", topics:[
+  {name:"Environmental Laws & Institutions", items:["Provisions in the Indian Constitution towards Environmental Protection", "Salient Features of Air Act 1981, Water Act 1974, Forest Conservation Act 1980, Wildlife Protection Act 1972, Environment (Protection) Act 1986", "Role of Government in Environmental Protection", "Environment related Institutions and Organizations (National Board for Wildlife, Pollution Control Boards, NGT, Forest Survey of India)", "National Afforestation Program", "Schemes (Ecomark, NRCP, NMCG, AQI, NAPCD, UJALA, Bharat Stage Norms, FAME III)"]},
+  {name:"International Environmental Governance", items:["UNEP, UNDP, UNFCCC, UNCCD", "Centre for Biological Diversity, WWF for Nature, IUCN Red List, Birdlife International", "International Conventions/Protocols & their Objectives"]},
+  {name:"Global Warming & Climate Change", items:["Basics of Climate change", "Green House Effect and Global Warming", "International Efforts to Control Global Warming", "Ozone Layer Depletion or Ozone Hole", "Pollution in metros and climate change", "Real estate boom and environment degradation", "Urban Heat Island", "Polythene bags and pollution", "Methane generation from waste", "Impact of agriculture on climate (Carbon Dioxide Emissions, Monoculture, Fertilizers, Soil-related effects)", "Impact of livestock, pesticides, GM crops on environment", "Emission of Methane from agricultural practices", "Sustainable Agriculture Techniques"]},
+  {name:"Global Warming & Health", items:["Health impacts of global warming", "Mosquito-borne diseases", "Ozone depletion and human health"]}
+]},
+{name:"Contemporary Issues", color:"#7a4258", topics:[
+  {name:"Ecosystem, Ecology & Biodiversity", items:["IUCN Report on Mangrove Ecosystems", "Coral Bleaching in Great Barrier Reef", "Marine Heatwaves in Arctic Ocean", "Coastal Erosion impacting ecosystem", "Deoxygenation in Riverine Ecosystems", "Impact of El Nino on the lakes of World", "Turtle conservation", "Tiger conservation", "Artificial reefs", "Sundarbans: Becoming a Fragile ecosystem", "Market-Based Approaches to Forest Conservation", "Constructed Wetlands", "Vultures at Risk in India", "Great Indian Bustards", "Threat of Invasive Alien Species"]},
+  {name:"Pollution, Waste & Environmental Conservation", items:["Rising pollution in Indian Rivers", "Air Pollution Control in India", "Groundwater Contamination in India", "Plastic Waste Crisis", "Single-Use Plastics", "Nitrogen Pollution", "Radioactive Discharges", "Acid Rain", "India's Coal Plants: SO2 Emission Control", "GRAP Stage-IV", "Metal Mining Pollution", "Microplastics", "Solid Waste Management", "Solar Waste Management", "E-Waste Management", "Converting Plastic Waste into Fuel", "Anthropocene", "Declining green cover", "Green Industrialisation Initiative", "Amazon Forest Fire", "Desertification", "India's Soil Erosion Crisis", "Forest Fires in India", "Status of Leopards in India 2022", "IUCN Assessment of the Himalayan Wolf", "One Year of Project Cheetah"]},
+  {name:"Climate Change, Governance & Laws", items:["Harnessing Biomass Cultivation", "Mining in Aravalli Range", "Carbon Farming", "Electric Mobility", "Water Crisis in Urban India", "India's Green Energy Transition", "Green Hydrogen", "BioCNG", "Climate Engineering", "CCUS Policy Framework", "Ammonia Fuel", "SC stand on projects in Kumaon Himalayas", "Laws for flora and fauna rescue", "Illegal Sand Mining", "Climate Migration", "Regenerative Blue Economy", "NABARD's Climate Strategy 2030", "Plastic Waste Management Rules 2024", "Human-Animal Conflict", "Wild Life Licensing Rules 2024", "EU's Carbon Border Tax Impact", "Greenwashing", "Climate Change Performance Index 2024", "Battery Waste Management Rules 2022", "EIA For Himalayan Region", "Biological Diversity (Amendment) Bill 2021", "Brazzaville Declaration", "Recovery of Ozone Layer", "KAZA Summit 2024", "World Wildlife Crime Report 2024", "Green Credit Program", "Human Rights and Environment", "Kunming-Montreal GBF", "Climate Finance Road to COP29", "Global E-waste Monitor 2024", "Global Methane Tracker 2024", "State of the Global Climate 2023: WMO", "World Air Quality Report 2023", "IPCC Reports", "CMS COP14", "Emissions Gap Report 2023", "Bonn Climate Meet"]}
+]}
+];
+const STORAGE_KEY = 'upsc-env-v1'; 
+
+let records = {};
+let sectionOpenState = {};
+let topicOpenState = {};
+let extraOpenState = {};
+let searchTerm = '';
+let flaggedOnly = false;
+let revisionFilter = false;
+
+function idFor(si, ti, ii){ return si+'-'+ti+'-'+ii; }
+function stampId(si, ti){ return 'trev-'+si+'-'+ti; }
+function today(){ return new Date().toISOString().slice(0,10); }
+
+function loadRecords(){
+  try{ const raw = localStorage.getItem(STORAGE_KEY); records = raw ? JSON.parse(raw) : {}; }catch(e){ records = {}; }
+}
+function saveRecords(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+  if(window.ghSync) window.ghSync.push(STORAGE_KEY, records);
+}
+
+async function forceSyncNow(){
+  const badge = document.getElementById('ghSyncBadge');
+  const btn = document.getElementById('forceSyncBtn');
+  if(!window.ghSync){ if(badge) badge.textContent='☁️ Sync not available'; return; }
+  if(btn) btn.disabled = true;
+  if(badge) badge.textContent = '☁️ Syncing…';
+  try{
+    // 1) push any local edits that were still queued/debounced
+    await window.ghSync.flushNow();
+    // 2) pull latest from the cloud (covers changes made on other devices)
+    const remote = await window.ghSync.pull(STORAGE_KEY);
+    if(remote){
+      records = Object.assign({}, records, remote);
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+      render();
+    }
+    if(badge) badge.textContent = '☁️ Synced ' + new Date().toLocaleTimeString();
+  }catch(e){
+    console.warn('[forceSyncNow] failed', e);
+    if(badge) badge.textContent = '☁️ Sync ERROR — check token';
+  }finally{
+    if(btn) btn.disabled = false;
+  }
+}
+function getRec(id){ return records[id] || {done:false, date:'', flag:false, remarks:''}; }
+function setRec(id, patch){ records[id] = Object.assign(getRec(id), patch); saveRecords(); }
+function getStamp(id){ return records[id] || {r1:false, r1date:'', r2:false, r2date:'', r3:false, r3date:''}; }
+function setStamp(id, patch){ records[id] = Object.assign(getStamp(id), patch); saveRecords(); }
+
+function toggleStamp(tid, level){
+  const rec = getStamp(tid);
+  if(level==='r1'){
+    if(rec.r1) setStamp(tid,{r1:false,r1date:'',r2:false,r2date:'',r3:false,r3date:''});
+    else setStamp(tid,{r1:true, r1date:today()});
+  } else if(level==='r2'){
+    if(!rec.r1) return;
+    if(rec.r2) setStamp(tid,{r2:false,r2date:'',r3:false,r3date:''});
+    else setStamp(tid,{r2:true, r2date:today()});
+  } else if(level==='r3'){
+    if(!rec.r2) return;
+    if(rec.r3) setStamp(tid,{r3:false,r3date:''});
+    else setStamp(tid,{r3:true, r3date:today()});
+  }
+  render();
+}
+
+function stampAngle(seed){
+  let h = 0;
+  for(let i=0;i<seed.length;i++) h = (h*31 + seed.charCodeAt(i)) | 0;
+  return (Math.abs(h) % 9) - 4;
+}
+
+function buildStampRow(tid, trec){
+  const row = document.createElement('div');
+  row.className = 'stamp-row';
+
+  const cap = document.createElement('span');
+  cap.className = 'stamp-caption';
+  cap.textContent = 'Revision passes';
+  row.appendChild(cap);
+
+  const set = document.createElement('div');
+  set.className = 'stamp-set';
+
+  const levels = [
+    {key:'r1', label:'R1', dateKey:'r1date', unlocked:true},
+    {key:'r2', label:'R2', dateKey:'r2date', unlocked: !!trec.r1},
+    {key:'r3', label:'R3', dateKey:'r3date', unlocked: !!trec.r2}
+  ];
+
+  levels.forEach(lv=>{
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stamp-btn' + (trec[lv.key] ? (' filled-'+lv.key) : '');
+    btn.textContent = lv.label;
+    btn.disabled = !lv.unlocked;
+    if(trec[lv.key]){
+      btn.style.transform = 'rotate('+stampAngle(tid+lv.key)+'deg)';
+      btn.title = 'Revised on ' + (trec[lv.dateKey] || '—') + ' · tap to undo';
+    } else {
+      btn.title = lv.unlocked ? 'Mark this revision pass' : 'Complete the previous pass first';
+    }
+    btn.onclick = (e)=>{ e.stopPropagation(); toggleStamp(tid, lv.key); };
+    set.appendChild(btn);
+  });
+
+  row.appendChild(set);
+  return row;
+}
+
+function computeStats(sections){
+  let done=0, flagged=0, withRemarks=0, total=0, sealed=0, totalTopics=0, passes=0;
+  sections.forEach((sec,si)=>{
+    sec.topics.forEach((topic,ti)=>{
+      totalTopics++;
+      const trec = getStamp(stampId(si,ti));
+      if(trec.r1) passes++;
+      if(trec.r2) passes++;
+      if(trec.r3){ passes++; sealed++; }
+      topic.items.forEach((item,ii)=>{
+        total++;
+        const r = getRec(idFor(si,ti,ii));
+        if(r.done) done++;
+        if(r.flag) flagged++;
+        if(r.remarks && r.remarks.trim()) withRemarks++;
+      });
+    });
+  });
+  return {done, flagged, withRemarks, total, sealed, totalTopics, passes};
+}
+
+function matchesSearch(text){
+  if(!searchTerm) return true;
+  return text.toLowerCase().includes(searchTerm.toLowerCase());
+}
+
+function render(){
+  const SECTIONS = MODULE_DATA;
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  SECTIONS.forEach((sec, si)=>{
+    let secDone=0, secTotal=0;
+    const topicNodes = [];
+
+    sec.topics.forEach((topic, ti)=>{
+      let tDone=0, tTotal=0;
+      const itemNodes = [];
+      const topicKey = si+'-'+ti;
+
+      topic.items.forEach((item, ii)=>{
+        const id = idFor(si,ti,ii);
+        const rec = getRec(id);
+        const fullText = topic.name + ' ' + item;
+        if(!matchesSearch(fullText)) return;
+        if(flaggedOnly && !rec.flag) return;
+
+        secTotal++; tTotal++;
+        if(rec.done){ tDone++; secDone++; }
+
+        const li = document.createElement('li');
+        li.className = 'micro-item' + (rec.done?' checked':'');
+
+        const row1 = document.createElement('div');
+        row1.className = 'micro-row1';
+
+        const cb = document.createElement('input');
+        cb.type='checkbox'; cb.checked=rec.done; cb.id='cb-'+id;
+        cb.onchange = ()=>{
+          const patch = {done: cb.checked};
+          if(cb.checked && !rec.date) patch.date = today();
+          setRec(id, patch);
+          render();
+        };
+
+        const lbl = document.createElement('label');
+        lbl.className='mname'; lbl.htmlFor='cb-'+id; lbl.textContent = item;
+
+        const flagBtn = document.createElement('button');
+        flagBtn.className = 'flagbtn' + (rec.flag?' active':'');
+        flagBtn.title = 'Flag for revision';
+        flagBtn.textContent = '🚩';
+        flagBtn.onclick = ()=>{ setRec(id,{flag: !rec.flag}); render(); };
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'togglebtn';
+        toggleBtn.textContent = extraOpenState[id] ? 'hide details' : 'date / remarks';
+        toggleBtn.onclick = ()=>{ extraOpenState[id] = !extraOpenState[id]; render(); };
+
+        row1.appendChild(cb); row1.appendChild(lbl);
+        if(rec.flag){
+          const tag = document.createElement('span');
+          tag.className='revision-tag'; tag.textContent='revise';
+          row1.appendChild(tag);
+        }
+        row1.appendChild(flagBtn);
+        row1.appendChild(toggleBtn);
+        li.appendChild(row1);
+
+        if(!extraOpenState[id] && rec.remarks && rec.remarks.trim()){
+          const prev = document.createElement('div');
+          prev.className='remarks-preview';
+          prev.textContent = '📝 ' + rec.remarks;
+          li.appendChild(prev);
+        }
+
+        const extra = document.createElement('div');
+        extra.className = 'micro-extra' + (extraOpenState[id]?' open':'');
+
+        const dateField = document.createElement('div');
+        dateField.className='field';
+        const dateLbl = document.createElement('label');
+        dateLbl.className='flbl'; dateLbl.textContent='Completed on';
+        const dateInp = document.createElement('input');
+        dateInp.type='date'; dateInp.value = rec.date || '';
+        dateInp.onchange = ()=> setRec(id,{date: dateInp.value});
+        dateField.appendChild(dateLbl); dateField.appendChild(dateInp);
+
+        const remField = document.createElement('div');
+        remField.className='field'; remField.style.flex='1'; remField.style.minWidth='180px';
+        const remLbl = document.createElement('label');
+        remLbl.className='flbl'; remLbl.textContent='Remarks';
+        const remInp = document.createElement('input');
+        remInp.type='text'; remInp.placeholder='e.g. revise concept...';
+        remInp.value = rec.remarks || '';
+        remInp.onblur = ()=> setRec(id,{remarks: remInp.value});
+        remInp.onkeydown = (e)=>{ if(e.key==='Enter'){ remInp.blur(); render(); } };
+        remField.appendChild(remLbl); remField.appendChild(remInp);
+
+        extra.appendChild(dateField); extra.appendChild(remField);
+        li.appendChild(extra);
+
+        itemNodes.push(li);
+      });
+
+      if(itemNodes.length===0) return;
+
+      const tid = stampId(si,ti);
+      const trec = getStamp(tid);
+      const topicMastered = tTotal>0 && tDone===tTotal;
+      if(revisionFilter && !(topicMastered && !trec.r3)) return;
+
+      const topicDiv = document.createElement('div');
+      topicDiv.className='topic';
+      const tHead = document.createElement('div');
+      const isTopicOpen = !!topicOpenState[topicKey] || !!searchTerm || flaggedOnly || revisionFilter;
+      tHead.className='topic-head'+(isTopicOpen?' open':'');
+      tHead.onclick = ()=>{ topicOpenState[topicKey] = !isTopicOpen; render(); };
+
+      const tri = document.createElement('span'); tri.className='tri'; tri.textContent='▶';
+      const tname = document.createElement('span'); tname.className='tname'; tname.textContent=topic.name;
+      const tcount = document.createElement('span'); tcount.className='tcount'; tcount.textContent=tDone+'/'+tTotal;
+      tHead.appendChild(tri); tHead.appendChild(tname); tHead.appendChild(tcount);
+      if(trec.r3){
+        const seal = document.createElement('span'); seal.className='seal-badge'; seal.textContent='SEALED';
+        tHead.appendChild(seal);
+      }
+
+      const miniBarOuter = document.createElement('div'); miniBarOuter.className='mini-bar';
+      const miniBarInner = document.createElement('i');
+      miniBarInner.style.width = (tTotal? (100*tDone/tTotal):0)+'%';
+      miniBarInner.style.background = sec.color;
+      miniBarOuter.appendChild(miniBarInner);
+
+      topicDiv.appendChild(tHead);
+      topicDiv.appendChild(miniBarOuter);
+
+      if(isTopicOpen){
+        topicDiv.appendChild(buildStampRow(tid, trec));
+      }
+
+      const ul = document.createElement('ul');
+      ul.className='micro-list'+(isTopicOpen?' open':'');
+      itemNodes.forEach(n=>ul.appendChild(n));
+      topicDiv.appendChild(ul);
+
+      topicNodes.push(topicDiv);
+    });
+
+    if(topicNodes.length===0) return;
+
+    const secDiv = document.createElement('div'); secDiv.className='section';
+
+    const tab = document.createElement('div'); tab.className='section-tab';
+    tab.textContent = String(si+1).padStart(2,'0');
+    tab.style.background = sec.color;
+    secDiv.appendChild(tab);
+
+    const head = document.createElement('div');
+    const isSecOpen = !!sectionOpenState[si] || !!searchTerm || flaggedOnly || revisionFilter;
+    head.className='section-head'+(isSecOpen?' open':'');
+    head.style.background = sec.color;
+    head.onclick = ()=>{ sectionOpenState[si] = !isSecOpen; render(); };
+
+    const title = document.createElement('span'); title.className='title'; title.textContent=sec.name;
+    const count = document.createElement('span'); count.className='count'; count.textContent=secDone+'/'+secTotal;
+    const stri = document.createElement('span'); stri.className='tri'; stri.textContent='▶';
+    head.appendChild(stri); head.appendChild(title); head.appendChild(count);
+
+    const body = document.createElement('div');
+    body.className='section-body'+(isSecOpen?' open':'');
+    topicNodes.forEach(n=>body.appendChild(n));
+
+    secDiv.appendChild(head); secDiv.appendChild(body);
+    app.appendChild(secDiv);
+  });
+
+  if(app.children.length===0){
+    app.innerHTML = '<div class="loading">No topics match your search/filter.</div>';
+  }
+
+  const stats = computeStats(MODULE_DATA);
+  const pct = stats.total? Math.round(100*stats.done/stats.total) : 0;
+  document.getElementById('overallLabel').textContent = 'Environment & Ecology · '+stats.done+' / '+stats.total+' topics studied';
+  document.getElementById('overallPct').textContent = pct+'%';
+  document.getElementById('overallBar').style.width = pct+'%';
+  document.getElementById('flagCount').textContent = stats.flagged;
+  document.getElementById('remarkCount').textContent = stats.withRemarks;
+  document.getElementById('sealedCount').textContent = stats.sealed + '/' + stats.totalTopics;
+  document.getElementById('passCount').textContent = stats.passes;
+
+  document.getElementById('flagFilterBtn').classList.toggle('active', flaggedOnly);
+  document.getElementById('revFilterBtn').classList.toggle('active', revisionFilter);
+}
+
+function expandAll(state){
+  MODULE_DATA.forEach((s,si)=>{
+    sectionOpenState[si]=state;
+    s.topics.forEach((t,ti)=>{ topicOpenState[si+'-'+ti]=state; });
+  });
+  render();
+}
+
+function toggleFlagged(){
+  flaggedOnly = !flaggedOnly;
+  if(flaggedOnly) revisionFilter = false;
+  render();
+}
+function toggleRevision(){
+  revisionFilter = !revisionFilter;
+  if(revisionFilter) flaggedOnly = false;
+  render();
+}
+function clearFilter(){
+  flaggedOnly = false;
+  revisionFilter = false;
+  searchTerm = '';
+  document.getElementById('searchBox').value = '';
+  render();
+}
+
+function resetProgress(){
+  if(!confirm('Reset ALL progress (checks, dates, flags, remarks, revision stamps) for Environment & Ecology?')) return;
+  records = {};
+  saveRecords();
+  render();
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(records, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'upsc-env-progress.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('importFile').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt){
+    try{
+      const imported = JSON.parse(evt.target.result);
+      records = Object.assign({}, records, imported);
+      saveRecords();
+      render();
+      alert('Progress imported successfully.');
+    }catch(err){
+      alert('Invalid file. Could not import.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+document.getElementById('searchBox').addEventListener('input', function(e){
+  searchTerm = e.target.value.trim();
+  render();
+});
+
+(async function init(){
+  loadRecords();
+  
+  // Pull from cloud FIRST before rendering
+  if(window.ghSync){
+    const remote = await window.ghSync.pull(STORAGE_KEY);
+    if(remote){
+      records = Object.assign({}, records, remote);
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+    }
+  }
+  
+  // NOW render with merged data
+  render();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('service-worker.js').then((reg)=>{
+      // Always ask for the latest service-worker.js right away, so an
+      // update deployed on the server is picked up on next visit instead
+      // of silently sitting there until the browser feels like checking.
+      reg.update().catch(()=>{});
+      // If a new SW takes over control (after update), reload once so
+      // the page is served fresh content instead of a stale cached shell.
+      let refreshed = false;
+      navigator.serviceWorker.addEventListener('controllerchange', ()=>{
+        if(refreshed) return;
+        refreshed = true;
+        window.location.reload();
+      });
+    }).catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

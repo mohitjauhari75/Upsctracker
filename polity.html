@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polity — UPSC Syllabus Tracker 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#e8e2d0; --paper-deep:#ddd5bc; --card:#f8f5eb; --card-soft:#f2ede0;
+    --ink:#211d17; --ink-soft:#6d6554; --rule:#cfc5a9; --rule-soft:#e0d8c2;
+    --margin:#2b5c8f; --gold:#b6873c;
+    --r1:#bd8329; --r1-bg:#fbf3e2; --r2:#2c6b73; --r2-bg:#e9f3f2; --r3:#a3312a; --r3-bg:#fdeceb;
+    --done:#3d7a52; --flagred:#a8402d;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper); color:var(--ink);
+    background-image:
+      radial-gradient(circle at 1px 1px, #00000009 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+  h1,h2,.disp{ font-family:'Fraunces',serif; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+
+  header{
+    padding:20px 16px 16px; text-align:center; position:sticky; top:0; z-index:5;
+    background:linear-gradient(180deg,#f2ede0,#e8e2d0);
+    border-bottom:1px solid var(--rule);
+    box-shadow:0 0 0 3px var(--paper), 0 3px 0 var(--margin), 0 4px 8px #0000000f;
+  }
+  header .fileno{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em;
+    color:var(--margin); text-transform:uppercase; font-weight:700;
+  }
+  header h1{ margin:4px 0 2px; font-size:clamp(24px,6vw,34px); font-weight:700; font-style:italic;}
+  header .sub{ font-family:'IBM Plex Sans',sans-serif; font-size:12.5px; color:var(--ink-soft); }
+
+  .wrap{max-width:900px;margin:0 auto;padding:16px 14px 70px;}
+
+  .backbtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;border:1px solid var(--rule);
+    background:var(--card);padding:7px 14px;border-radius:3px;cursor:pointer;color:var(--ink-soft);
+    margin-bottom:16px; display:inline-block; text-decoration:none;
+  }
+  .backbtn:hover{background:var(--card-soft); color:var(--ink);}
+
+  /* ---- dossier summary card ---- */
+  .dossier{
+    position:relative; background:var(--card); border:1px solid var(--rule); border-radius:4px;
+    padding:20px 20px 16px; margin:0 0 18px; box-shadow:0 3px 10px #00000012;
+  }
+  .dossier::before{ /* punch holes, binder feel */
+    content:''; position:absolute; left:14px; top:14px; width:8px; height:8px; border-radius:50%;
+    background:var(--paper); box-shadow: 0 22px 0 var(--paper), 0 44px 0 var(--paper);
+  }
+  .dossier-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding-left:26px; margin-bottom:10px;}
+  .dossier-top .disp{font-size:17px;font-weight:600;}
+  .dossier-top .pct{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:var(--gold);}
+  .bar-outer{height:8px;border-radius:5px;background:var(--rule-soft);overflow:hidden;margin-left:26px;}
+  .bar-inner{height:100%;background:linear-gradient(90deg,var(--gold),#dcae5f);transition:width .3s;}
+
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px;
+    margin:16px 0 4px; padding-left:26px;
+  }
+  .stat-tile{background:var(--card-soft); border:1px solid var(--rule-soft); border-radius:4px; padding:8px 10px;}
+  .stat-num{display:block; font-family:'IBM Plex Mono',monospace; font-size:17px; font-weight:700;}
+  .stat-lbl{display:block; font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-top:2px;}
+
+  .dossier-hint{
+    font-style:italic; font-size:12px; color:var(--ink-soft); margin:12px 0 2px; padding-left:26px;
+  }
+
+  .controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:8px; margin-top:14px;}
+  .controls button, .controls label.filebtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;font-weight:600;border:1px solid var(--rule);
+    background:#fff;padding:8px 8px;border-radius:4px;cursor:pointer;color:var(--ink);text-align:center;
+  }
+  .controls button:hover, .controls label.filebtn:hover{background:var(--card-soft); border-color:var(--gold);}
+  .controls button.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .controls button.danger{color:var(--margin); border-color:#c8b7d4;}
+  .controls button.danger:hover{background:var(--r3-bg);}
+  .controls input[type=file]{display:none;}
+
+  .search-wrap{margin:0 0 16px;}
+  .search-lbl{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--ink-soft);
+    display:block;margin-bottom:5px;
+  }
+  .searchbox{
+    width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:14px;padding:10px 12px;
+    border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);
+  }
+  .searchbox:focus{outline:2px solid var(--gold); outline-offset:1px;}
+
+  /* ---- sections (case-file folders) ---- */
+  .section{ position:relative; margin:26px 0 16px; border-radius:0 4px 4px 4px; overflow:visible;
+    border:1px solid var(--rule); background:var(--card); box-shadow:0 2px 8px #00000010;}
+  .section-tab{
+    position:absolute; top:-15px; left:14px; font-family:'IBM Plex Mono',monospace; font-weight:700;
+    font-size:11px; color:#fff; padding:3px 10px; border-radius:4px 4px 0 0; letter-spacing:.05em;
+  }
+  .section-head{
+    display:flex;align-items:center;gap:10px;padding:15px 16px 14px;cursor:pointer;
+    color:#fff; user-select:none; border-radius:0 4px 0 0;
+  }
+  .section-head .tri{font-size:11px;transition:transform .2s; flex-shrink:0;}
+  .section-head.open .tri{transform:rotate(90deg);}
+  .section-head .title{font-size:16px;font-weight:600;flex:1;font-family:'Fraunces',serif;letter-spacing:.2px;}
+  .section-head .count{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:#ffffff30;padding:3px 9px;border-radius:20px;}
+  .section-body{display:none;position:relative;padding:6px 12px 16px 30px;}
+  .section-body.open{display:block;}
+  .section-body::before{
+    content:''; position:absolute; left:14px; top:2px; bottom:10px; width:2px; background:var(--margin); opacity:.4;
+  }
+
+  .topic{border-top:1px dashed var(--rule); padding:9px 4px 9px 8px;}
+  .topic:first-child{border-top:none;}
+  .topic-head{display:flex;align-items:center;gap:8px;cursor:pointer;padding:5px 2px;}
+  .topic-head .tri{font-size:9.5px;color:var(--ink-soft);transition:transform .2s; flex-shrink:0;}
+  .topic-head.open .tri{transform:rotate(90deg);}
+  .topic-head .tname{font-weight:600;font-size:14.5px;flex:1;font-family:'Fraunces',serif;}
+  .topic-head .tcount{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+  .seal-badge{
+    font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--r3);
+    background:var(--r3-bg);padding:2px 7px;border-radius:3px;font-weight:700;flex-shrink:0;
+  }
+  .mini-bar{height:5px;border-radius:3px;background:var(--rule-soft);margin:3px 4px 2px;overflow:hidden;}
+  .mini-bar i{display:block;height:100%;}
+
+  /* ---- revision stamp row (signature element) ---- */
+  .stamp-row{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    padding:10px 6px 12px 4px; margin:2px 0 6px; border-bottom:1px dashed var(--rule);
+  }
+  .stamp-caption{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .stamp-set{display:flex; gap:10px; flex-wrap:wrap;}
+  .stamp-btn{
+    width:42px;height:42px;border-radius:50%; flex-shrink:0;
+    border:2px solid var(--rule); background:#fff;
+    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11.5px;
+    color:#b7ae98; cursor:pointer; display:flex;align-items:center;justify-content:center;
+    transition:transform .12s ease; padding:0;
+  }
+  .stamp-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .stamp-btn:not(:disabled):hover{border-color:var(--gold); color:var(--gold);}
+  .stamp-btn.filled-r1{border:3px solid var(--r1); color:var(--r1); background:var(--r1-bg);
+    box-shadow:0 0 0 2px #fff inset;}
+  .stamp-btn.filled-r2{border:3px solid var(--r2); color:var(--r2); background:var(--r2-bg);
+    box-shadow:0 0 0 2px #fff inset;}
+  .stamp-btn.filled-r3{border:3px solid var(--r3); color:#fff; background:var(--r3);
+    box-shadow:0 2px 6px #a3312a4d;}
+
+  .micro-list{list-style:none;margin:0;padding:2px 4px 6px 6px;display:none;}
+  .micro-list.open{display:block;}
+  .micro-item{
+    border:1px solid var(--rule-soft); border-radius:6px; padding:9px 10px; margin:6px 0;
+    background:#fffdf9;
+  }
+  .micro-item.checked{background:#f3f9f5;border-color:#cfe3d6;}
+  .micro-row1{display:flex;align-items:flex-start;gap:9px;}
+  .micro-row1 input[type=checkbox]{margin-top:3px;width:17px;height:17px;accent-color:var(--done);cursor:pointer;flex-shrink:0;}
+  .micro-row1 label.mname{cursor:pointer;font-size:14px;line-height:1.4;flex:1;}
+  .micro-item.checked label.mname{color:#71917e;text-decoration:line-through;}
+  .flagbtn{
+    flex-shrink:0;cursor:pointer;font-size:14px;background:none;border:none;padding:2px 4px;
+    opacity:.35; line-height:1;
+  }
+  .flagbtn.active{opacity:1;}
+  .micro-extra{
+    display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--rule-soft);
+    font-family:'IBM Plex Sans',sans-serif; gap:8px; flex-wrap:wrap; align-items:center;
+  }
+  .micro-extra.open{display:flex;}
+  .micro-extra .field{display:flex;flex-direction:column;gap:3px;}
+  .micro-extra label.flbl{font-size:10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;}
+  .micro-extra input[type=date]{
+    font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;padding:5px 7px;border:1px solid var(--rule);
+    border-radius:4px;background:#fff;color:var(--ink);
+  }
+  .micro-extra input[type=text]{
+    font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;padding:5px 7px;border:1px solid var(--rule);
+    border-radius:4px;background:#fff;color:var(--ink);flex:1;min-width:160px;
+  }
+  .togglebtn{
+    font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:var(--ink-soft);cursor:pointer;
+    background:none;border:none;text-decoration:underline;padding:0;flex-shrink:0;
+  }
+  .revision-tag{
+    font-family:'IBM Plex Sans',sans-serif;font-size:10.5px;background:var(--r3-bg);color:var(--flagred);
+    padding:2px 8px;border-radius:20px;flex-shrink:0;font-weight:600;
+  }
+  .remarks-preview{
+    font-family:'IBM Plex Sans',sans-serif;font-size:11.5px;color:#8a7a5a;margin-top:5px;
+    font-style:italic;
+  }
+  .loading{text-align:center;padding:40px;color:var(--ink-soft);font-family:'IBM Plex Sans',sans-serif;}
+  footer{text-align:center;font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#9c9280;padding:16px;}
+  .hidden{display:none !important;}
+
+  @media (max-width:480px){
+    .dossier::before{display:none;}
+    .dossier-top, .bar-outer, .stat-grid, .dossier-hint{padding-left:0;}
+  }
+  .sync-status-line{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft,#6b6785); text-align:center; margin:8px 0 0;}
+</style>
+<script src="gh-sync.js"></script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f0c29">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UPSC Tracker">
+</head>
+<body>
+<header>
+  <div class="fileno">GS Score Syllabus · Case File 02</div>
+  <h1>Polity</h1>
+  <div class="sub">UPSC Tracker 2026-27</div>
+</header>
+<div class="wrap">
+  <a class="backbtn" href="main.html">‹ All subjects</a>
+
+  <div class="dossier">
+    <div class="dossier-top">
+      <span class="disp" id="overallLabel">Loading…</span>
+      <span class="pct" id="overallPct"></span>
+    </div>
+    <div class="bar-outer"><div class="bar-inner" id="overallBar" style="width:0%"></div></div>
+
+    <div class="stat-grid">
+      <div class="stat-tile"><span class="stat-num" id="flagCount">0</span><span class="stat-lbl">Flagged</span></div>
+      <div class="stat-tile"><span class="stat-num" id="remarkCount">0</span><span class="stat-lbl">With remarks</span></div>
+      <div class="stat-tile"><span class="stat-num" id="sealedCount">0</span><span class="stat-lbl">Sealed 3×</span></div>
+      <div class="stat-tile"><span class="stat-num" id="passCount">0</span><span class="stat-lbl">Revision passes</span></div>
+    </div>
+    <div class="dossier-hint">Tap R1 → R2 → R3 on a topic each time you revise it. R2 unlocks after R1, R3 after R2.</div>
+
+    <div class="controls">
+      <button onclick="expandAll(true)">Expand all</button>
+      <button onclick="expandAll(false)">Collapse all</button>
+      <button onclick="toggleFlagged()" id="flagFilterBtn">🚩 Flagged only</button>
+      <button onclick="toggleRevision()" id="revFilterBtn">📌 Needs revision</button>
+      <button onclick="clearFilter()">Clear filters</button>
+      <button onclick="exportData()">⬇ Export</button>
+      <label class="filebtn">⬆ Import<input type="file" id="importFile" accept=".json"></label>
+      <button onclick="forceSyncNow()" id="forceSyncBtn">🔄 Force Sync</button>
+      <button onclick="resetProgress()" class="danger">Reset all</button>
+    </div>
+  </div>
+
+  <div class="sync-status-line" id="ghSyncBadge">☁️ Sync off</div>
+
+  <div class="search-wrap">
+    <label class="search-lbl">SEARCH FILE</label>
+    <input class="searchbox" id="searchBox" type="text" placeholder="Search topics or subtopics…">
+  </div>
+
+  <div id="app"><div class="loading">Loading tracker…</div></div>
+</div>
+<footer>Progress saved automatically in this browser (localStorage) · Export regularly as backup.</footer>
+<script>
+const POLITY_DATA = [
+{name:"Constitution & Basic Features", color:"#3b6b82", topics:[
+  {name:"Historical Evolution & Features", items:["Historical evolution of the Constitution in India", "Importance of Constitution", "Constituent Assembly", "Objectives of the Constitution", "Salient features of Indian Constitution", "Unitary features", "Federal features", "Parliamentary form of government", "Presidential form of government", "Parliamentary vs. Presidential system of government"]},
+  {name:"Preamble", items:["Preamble", "Basic features", "Value premises of constitution", "Terminologies: Democratic, Sovereign, Socialist, Secular, Republic, Justice, Equality, Liberty, Fraternity, Integrity", "Amendability of the Preamble"]},
+  {name:"Citizenship", items:["Basic constitutional features", "Citizenship provisions in J&K", "Special privileges enjoyed by citizens", "Overseas Citizens of India (OCI) and Persons of Indian Origin (PIOs)", "Concept of dual citizenship", "Methodology of getting citizenship", "Modes of Losing the Citizenship of India"]},
+  {name:"Other Principles & Doctrines", items:["Process of law making in India", "Role of Constitutional and extra constitutional bodies in law making", "Basic structure: How it evolves?", "Different types of majorities required in Indian Constitution", "Separation of Powers", "Features in American and UK Constitution", "Checks and balances provisions in Indian Constitution", "Comparison of the Indian constitutional scheme with that of other countries (USA, UK, France, India and neighbours)"]}
+]},
+{name:"Rights & Duties", color:"#6b446a", topics:[
+  {name:"Fundamental Rights", items:["Significance of Fundamental Rights", "What is State?", "Right to Equality", "Right to Freedom", "Right against Exploitation", "Right to Freedom of Religion", "Cultural and Educational Rights", "Right to Constitutional Remedies", "Fundamental Rights and Armed Forces", "Martial Law & Fundamental Rights", "Difference between procedure established by law and due process of law", "Writs and their uses", "Restrictive limitations on fundamental rights", "Rights outside Part III of the Constitution", "Dynamic Nature of Article 32", "Need of Revitalizing Indian Reservation System"]},
+  {name:"Directive Principles of State Policy (DPSP)", items:["Basic features", "Economic and Social DPSP", "Gandhian DPSP", "Administrative DPSP", "DPSP related to International Peace", "Implementation of DPSP", "Fundamental Rights and the Directive Principles of State Policy Controversy", "Directives outside Part IV of the Constitution", "Application of Uniform Civil Code in India"]},
+  {name:"Fundamental Duties", items:["Features", "Link of Fundamental Rights and Fundamental Duties"]}
+]},
+{name:"Union Executive", color:"#2d6b4f", topics:[
+  {name:"The President", items:["Importance of President", "Qualification", "Election procedure", "Advantages and disadvantages of single transferable form of voting", "Presidents' Term of Office and emoluments", "Executive Powers", "Legislative Powers", "Emergency Powers", "Financial Powers", "Miscellaneous powers", "Judicial powers", "Impeachment of President", "President as nominal head", "Ordinance making power", "Passage of bills", "Misuse of emergency provisions", "Pardon power", "Coalition government"]},
+  {name:"Vice President", items:["Office of the Vice-President", "Functions", "Comparison between Indian VP and American VP"]},
+  {name:"Prime Minister & Council of Ministers", items:["Appointment of PM", "Functions of PM", "Role of PM with respect to COM, President, Lok Sabha, Political Party, Coalition Government", "Division of COM", "Role of CoM", "Role of Cabinet", "Responsibilities of the Ministers"]},
+  {name:"Attorney General of India", items:["Qualification", "Functions", "Powers with respect to Parliament", "Other powers"]}
+]},
+{name:"Parliament", color:"#a3492f", topics:[
+  {name:"Parliament Structure & Functioning", items:["Composition of Rajya Sabha", "Composition of Lok Sabha", "Qualification and disqualification of MPs and MLAs", "Vacation of seats", "Sessions of Parliament", "Law making procedure", "Officers of Parliament and State Legislature", "Parliament Proceedings", "Motions and resolutions in Parliament", "Powers and Privileges", "Financial proceedings", "Comparison of Lok Sabha and Rajya Sabha", "Women reservation in Parliament and issues", "Lowering of Parliamentary powers", "Parliamentary committees and their working", "Judicial activism and Parliament", "Delegated legislation and issues"]}
+]},
+{name:"State Executive & Legislature", color:"#8a6d1f", topics:[
+  {name:"The Governor", items:["Appointment, term of office, qualification, etc.", "Powers", "Discretionary powers", "Ordnance making power", "Pardoning power of the Governor"]},
+  {name:"Chief Minister & CoM", items:["Appointment", "Powers and responsibilities", "Relationship between the Governor and the Chief Minister", "Relationship between CoM and the Chief Minister"]},
+  {name:"The Advocate-General for the State", items:["Appointment", "Functions"]},
+  {name:"State Legislature", items:["The composition of Vidhan Sabha and Vidhan Parishad", "Qualifications of the Members of Legislature", "Powers and Functions of State Legislature", "Relationship between both the Houses", "Officers of State Legislature", "Powers, Privileges and Immunities of State Legislatures and their Members", "Legislative procedure", "Governor's assent to Bills", "Procedure in Financial Matters/Budget"]}
+]},
+{name:"The Judiciary", color:"#4a5568", topics:[
+  {name:"Supreme Court & High Courts", items:["Integrated judicial system", "Supreme Court: Composition, Independence, Jurisdiction", "Judicial Review", "Curative Petition", "High Court: Composition, Terms and removal, Jurisdiction"]},
+  {name:"Lower Judiciary & Tribunals", items:["Lower judiciary: Appointment, Powers", "Tribunal & Subordinate Courts", "Administrative tribunal and issues", "Commercial Court"]},
+  {name:"Judicial Dynamics & Issues", items:["The role of the Supreme Court of India as guardian of the Constitution and protector of Fundamental Rights", "Judicial Review", "PIL", "Judicial Activism", "Judiciary appointment: Collegiums System, NJAC Controversy, National Court of Appeal", "Judicial Accountability", "Issues of corruption in judiciary", "Role of Women in Judiciary"]},
+  {name:"Alternative Dispute Redressal", items:["Need for Virtual Courts", "Fast Track Courts and issues", "Gram Nyalayas and issues", "Parivarik Mahila Lok Adalats and issues", "Family Courts and issues", "Lok Adalat and issues", "NALSA and issues", "Dispute redressal for Weaker section", "Arbitration Mechanism", "International Arbitrary Centre"]}
+]},
+{name:"Federalism & Local Government", color:"#5a6b5d", topics:[
+  {name:"Union & States Relations", items:["State Reorganization Commission (brief)", "Components of Indian territory", "Issues related to state formation", "Poor devolution of finances", "Reserving bill for Presidential approval", "Central sponsored schemes and issues", "Special package for different states", "Issues between Centre and State after 1990 reforms", "Foreign policy and Centre and State Relations", "Inter-State border disputes", "Process of formation of new states", "Union territories", "Zonal Councils", "Special provisions for states", "Scheduled and Tribal Areas"]},
+  {name:"Federal Functions & Challenges", items:["Functions and responsibilities of the Union and the States", "Regulating, Development, and Service providing functions of government", "Problems in implementation", "Recommendations for improvement", "Interrelationship between union, state and local government in implementation of roles", "Constitutional provisions related to financial devolution", "Issues of financial devolution", "Issues and challenges pertaining to the federal structure", "Administrative, Legislative and Financial relations", "Emergency Provisions and Misuse of Article 356", "Inter-State relations", "Issues related to Union List, State List & Concurrent List", "Issues related to appointment of Governor"]},
+  {name:"Local Government", items:["Provisions of 73rd AA and 74th AA", "Role and functions of different tiers", "Municipal Corporations, Municipal Councils, Nagar Panchayats", "The steps taken towards women's empowerment", "Role of State Election commission", "Role of State Finance Commission", "Smart City Mission & Municipal Governance", "Model Panchayat Citizens Charter Framework"]}
+]},
+{name:"Bodies & Governance", color:"#a85c32", topics:[
+  {name:"Constitutional Bodies", items:["Election Commission", "Union Public Service Commission", "State Public Service Commission", "Finance Commission", "GST Council", "National Commission for SCs and STs", "Special Officer for Linguistic Minorities", "National Commission for Backwards", "Comptroller And Auditor-General Of India: Appointment, Functions, Role in good governance"]},
+  {name:"Non-Constitutional Bodies", items:["NITI Aayog", "Central and State Information Commission", "Central Vigilance Commission", "Central Bureau of Investigation", "Lokpal and Lokayukta"]},
+  {name:"Ministries & Departments", items:["Functioning of Ministries", "Central Secretariat", "Cabinet Secretary", "Field organizations", "Reforms needed", "International methodology", "Prime Minister's Office (PMO)", "Dispute redressal mechanisms and institutions"]}
+]},
+{name:"Political Dynamics", color:"#427a7a", topics:[
+  {name:"Elections & Political Parties", items:["Election Laws and Electoral Reforms in India", "Provisions related to Political Parties", "Rise of Regional Parties in India", "Importance of NRI votes in Indian Election System", "NOTA in Indian Elections", "Coalition Politics"]},
+  {name:"Other Dimensions", items:["Co-operative Societies", "Official Languages under the Indian Constitution", "Tenth Schedule of the Indian Constitution"]}
+]},
+{name:"Contemporary Issues", color:"#7a4258", topics:[
+  {name:"Recent Legal & Constitutional Debates", items:["Right to Personality", "Promotion: Not a Fundamental Right", "Right to Vote for Undertrials", "Essence of Article 31C", "Reservation on the basis of Religion", "Curative Petition", "Citizenship Amendment Act", "Uniform Civil Code", "Article 370 and Verdict of Supreme Court", "Reservation in Jammu & Kashmir", "Ladakh and demand for 6th Schedule"]},
+  {name:"Judicial & Electoral Issues", items:["Electoral Bonds", "Supreme Court and Case burden", "All India Judicial Services", "Tribunals in India", "Alternative Dispute Resolution", "Judicial Appointments", "Contempt of Court", "Anti-Defection Law: Challenges and Reforms", "Bail as Right"]},
+  {name:"Governance & Federal Issues", items:["Enforcement Directorate and PMLA", "Parliamentary Privileges", "Criminal Law Reforms", "Sub-Categorisation of Schedule Caste", "Sub-Categorisation of OBCS", "OBC Reservation in Local Bodies", "Reservation on the basis of Domicile", "Special and Local Laws", "Inter-State Water Dispute", "Freedom of Press in India", "Women's Reservation Act", "Words Socialist and Secular in Constitution", "Finance Commission", "Indian Federalism", "Comparing Indian Secularism to French", "IGNCA's Language Atlas"]}
+]}
+];
+
+const STORAGE_KEY = 'upsc-polity-v1'; // { id: {...} } — micro items AND topic revision stamps share this blob
+let records = {};
+let sectionOpenState = {};
+let topicOpenState = {};
+let extraOpenState = {};
+let searchTerm = '';
+let flaggedOnly = false;
+let revisionFilter = false;
+
+function idFor(si, ti, ii){ return si+'-'+ti+'-'+ii; }
+function stampId(si, ti){ return 'trev-'+si+'-'+ti; }
+function today(){ return new Date().toISOString().slice(0,10); }
+
+function loadRecords(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    records = raw ? JSON.parse(raw) : {};
+  }catch(e){ records = {}; }
+}
+function saveRecords(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+  if(window.ghSync) window.ghSync.push(STORAGE_KEY, records);
+}
+
+async function forceSyncNow(){
+  const badge = document.getElementById('ghSyncBadge');
+  const btn = document.getElementById('forceSyncBtn');
+  if(!window.ghSync){ if(badge) badge.textContent='☁️ Sync not available'; return; }
+  if(btn) btn.disabled = true;
+  if(badge) badge.textContent = '☁️ Syncing…';
+  try{
+    // 1) push any local edits that were still queued/debounced
+    await window.ghSync.flushNow();
+    // 2) pull latest from the cloud (covers changes made on other devices)
+    const remote = await window.ghSync.pull(STORAGE_KEY);
+    if(remote){
+      records = Object.assign({}, records, remote);
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+      render();
+    }
+    if(badge) badge.textContent = '☁️ Synced ' + new Date().toLocaleTimeString();
+  }catch(e){
+    console.warn('[forceSyncNow] failed', e);
+    if(badge) badge.textContent = '☁️ Sync ERROR — check token';
+  }finally{
+    if(btn) btn.disabled = false;
+  }
+}
+function getRec(id){
+  return records[id] || {done:false, date:'', flag:false, remarks:''};
+}
+function setRec(id, patch){
+  records[id] = Object.assign(getRec(id), patch);
+  saveRecords();
+}
+function getStamp(id){
+  return records[id] || {r1:false, r1date:'', r2:false, r2date:'', r3:false, r3date:''};
+}
+function setStamp(id, patch){
+  records[id] = Object.assign(getStamp(id), patch);
+  saveRecords();
+}
+
+function toggleStamp(tid, level){
+  const rec = getStamp(tid);
+  if(level==='r1'){
+    if(rec.r1) setStamp(tid,{r1:false,r1date:'',r2:false,r2date:'',r3:false,r3date:''});
+    else setStamp(tid,{r1:true, r1date:today()});
+  } else if(level==='r2'){
+    if(!rec.r1) return;
+    if(rec.r2) setStamp(tid,{r2:false,r2date:'',r3:false,r3date:''});
+    else setStamp(tid,{r2:true, r2date:today()});
+  } else if(level==='r3'){
+    if(!rec.r2) return;
+    if(rec.r3) setStamp(tid,{r3:false,r3date:''});
+    else setStamp(tid,{r3:true, r3date:today()});
+  }
+  render();
+}
+
+function stampAngle(seed){
+  let h = 0;
+  for(let i=0;i<seed.length;i++) h = (h*31 + seed.charCodeAt(i)) | 0;
+  return (Math.abs(h) % 9) - 4; // -4..4 degrees, deterministic per topic+level
+}
+
+function buildStampRow(tid, trec){
+  const row = document.createElement('div');
+  row.className = 'stamp-row';
+
+  const cap = document.createElement('span');
+  cap.className = 'stamp-caption';
+  cap.textContent = 'Revision passes';
+  row.appendChild(cap);
+
+  const set = document.createElement('div');
+  set.className = 'stamp-set';
+
+  const levels = [
+    {key:'r1', label:'R1', dateKey:'r1date', unlocked:true},
+    {key:'r2', label:'R2', dateKey:'r2date', unlocked: !!trec.r1},
+    {key:'r3', label:'R3', dateKey:'r3date', unlocked: !!trec.r2}
+  ];
+
+  levels.forEach(lv=>{
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stamp-btn' + (trec[lv.key] ? (' filled-'+lv.key) : '');
+    btn.textContent = lv.label;
+    btn.disabled = !lv.unlocked;
+    if(trec[lv.key]){
+      btn.style.transform = 'rotate('+stampAngle(tid+lv.key)+'deg)';
+      btn.title = 'Revised on ' + (trec[lv.dateKey] || '—') + ' · tap to undo';
+    } else {
+      btn.title = lv.unlocked ? 'Mark this revision pass' : 'Complete the previous pass first';
+    }
+    btn.onclick = (e)=>{ e.stopPropagation(); toggleStamp(tid, lv.key); };
+    set.appendChild(btn);
+  });
+
+  row.appendChild(set);
+  return row;
+}
+
+function computeStats(sections){
+  let done=0, flagged=0, withRemarks=0, total=0, sealed=0, totalTopics=0, passes=0;
+  sections.forEach((sec,si)=>{
+    sec.topics.forEach((topic,ti)=>{
+      totalTopics++;
+      const trec = getStamp(stampId(si,ti));
+      if(trec.r1) passes++;
+      if(trec.r2) passes++;
+      if(trec.r3){ passes++; sealed++; }
+      topic.items.forEach((item,ii)=>{
+        total++;
+        const r = getRec(idFor(si,ti,ii));
+        if(r.done) done++;
+        if(r.flag) flagged++;
+        if(r.remarks && r.remarks.trim()) withRemarks++;
+      });
+    });
+  });
+  return {done, flagged, withRemarks, total, sealed, totalTopics, passes};
+}
+
+function matchesSearch(text){
+  if(!searchTerm) return true;
+  return text.toLowerCase().includes(searchTerm.toLowerCase());
+}
+
+function render(){
+  const SECTIONS = POLITY_DATA;
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  SECTIONS.forEach((sec, si)=>{
+    let secDone=0, secTotal=0;
+    const topicNodes = [];
+
+    sec.topics.forEach((topic, ti)=>{
+      let tDone=0, tTotal=0;
+      const itemNodes = [];
+      const topicKey = si+'-'+ti;
+
+      topic.items.forEach((item, ii)=>{
+        const id = idFor(si,ti,ii);
+        const rec = getRec(id);
+        const fullText = topic.name + ' ' + item;
+        if(!matchesSearch(fullText)) return;
+        if(flaggedOnly && !rec.flag) return;
+
+        secTotal++; tTotal++;
+        if(rec.done){ tDone++; secDone++; }
+
+        const li = document.createElement('li');
+        li.className = 'micro-item' + (rec.done?' checked':'');
+
+        const row1 = document.createElement('div');
+        row1.className = 'micro-row1';
+
+        const cb = document.createElement('input');
+        cb.type='checkbox'; cb.checked=rec.done; cb.id='cb-'+id;
+        cb.onchange = ()=>{
+          const patch = {done: cb.checked};
+          if(cb.checked && !rec.date) patch.date = today();
+          setRec(id, patch);
+          render();
+        };
+
+        const lbl = document.createElement('label');
+        lbl.className='mname'; lbl.htmlFor='cb-'+id; lbl.textContent = item;
+
+        const flagBtn = document.createElement('button');
+        flagBtn.className = 'flagbtn' + (rec.flag?' active':'');
+        flagBtn.title = 'Flag for revision';
+        flagBtn.textContent = '🚩';
+        flagBtn.onclick = ()=>{ setRec(id,{flag: !rec.flag}); render(); };
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'togglebtn';
+        toggleBtn.textContent = extraOpenState[id] ? 'hide details' : 'date / remarks';
+        toggleBtn.onclick = ()=>{ extraOpenState[id] = !extraOpenState[id]; render(); };
+
+        row1.appendChild(cb); row1.appendChild(lbl);
+        if(rec.flag){
+          const tag = document.createElement('span');
+          tag.className='revision-tag'; tag.textContent='revise';
+          row1.appendChild(tag);
+        }
+        row1.appendChild(flagBtn);
+        row1.appendChild(toggleBtn);
+        li.appendChild(row1);
+
+        if(!extraOpenState[id] && rec.remarks && rec.remarks.trim()){
+          const prev = document.createElement('div');
+          prev.className='remarks-preview';
+          prev.textContent = '📝 ' + rec.remarks;
+          li.appendChild(prev);
+        }
+
+        const extra = document.createElement('div');
+        extra.className = 'micro-extra' + (extraOpenState[id]?' open':'');
+
+        const dateField = document.createElement('div');
+        dateField.className='field';
+        const dateLbl = document.createElement('label');
+        dateLbl.className='flbl'; dateLbl.textContent='Completed on';
+        const dateInp = document.createElement('input');
+        dateInp.type='date'; dateInp.value = rec.date || '';
+        dateInp.onchange = ()=> setRec(id,{date: dateInp.value});
+        dateField.appendChild(dateLbl); dateField.appendChild(dateInp);
+
+        const remField = document.createElement('div');
+        remField.className='field'; remField.style.flex='1'; remField.style.minWidth='180px';
+        const remLbl = document.createElement('label');
+        remLbl.className='flbl'; remLbl.textContent='Remarks';
+        const remInp = document.createElement('input');
+        remInp.type='text'; remInp.placeholder='e.g. revise bare act...';
+        remInp.value = rec.remarks || '';
+        remInp.onblur = ()=> setRec(id,{remarks: remInp.value});
+        remInp.onkeydown = (e)=>{ if(e.key==='Enter'){ remInp.blur(); render(); } };
+        remField.appendChild(remLbl); remField.appendChild(remInp);
+
+        extra.appendChild(dateField); extra.appendChild(remField);
+        li.appendChild(extra);
+
+        itemNodes.push(li);
+      });
+
+      if(itemNodes.length===0) return;
+
+      const tid = stampId(si,ti);
+      const trec = getStamp(tid);
+      const topicMastered = tTotal>0 && tDone===tTotal;
+      if(revisionFilter && !(topicMastered && !trec.r3)) return;
+
+      const topicDiv = document.createElement('div');
+      topicDiv.className='topic';
+      const tHead = document.createElement('div');
+      const isTopicOpen = !!topicOpenState[topicKey] || !!searchTerm || flaggedOnly || revisionFilter;
+      tHead.className='topic-head'+(isTopicOpen?' open':'');
+      tHead.onclick = ()=>{ topicOpenState[topicKey] = !isTopicOpen; render(); };
+
+      const tri = document.createElement('span'); tri.className='tri'; tri.textContent='▶';
+      const tname = document.createElement('span'); tname.className='tname'; tname.textContent=topic.name;
+      const tcount = document.createElement('span'); tcount.className='tcount'; tcount.textContent=tDone+'/'+tTotal;
+      tHead.appendChild(tri); tHead.appendChild(tname); tHead.appendChild(tcount);
+      if(trec.r3){
+        const seal = document.createElement('span'); seal.className='seal-badge'; seal.textContent='SEALED';
+        tHead.appendChild(seal);
+      }
+
+      const miniBarOuter = document.createElement('div'); miniBarOuter.className='mini-bar';
+      const miniBarInner = document.createElement('i');
+      miniBarInner.style.width = (tTotal? (100*tDone/tTotal):0)+'%';
+      miniBarInner.style.background = sec.color;
+      miniBarOuter.appendChild(miniBarInner);
+
+      topicDiv.appendChild(tHead);
+      topicDiv.appendChild(miniBarOuter);
+
+      if(isTopicOpen){
+        topicDiv.appendChild(buildStampRow(tid, trec));
+      }
+
+      const ul = document.createElement('ul');
+      ul.className='micro-list'+(isTopicOpen?' open':'');
+      itemNodes.forEach(n=>ul.appendChild(n));
+      topicDiv.appendChild(ul);
+
+      topicNodes.push(topicDiv);
+    });
+
+    if(topicNodes.length===0) return;
+
+    const secDiv = document.createElement('div'); secDiv.className='section';
+
+    const tab = document.createElement('div'); tab.className='section-tab';
+    tab.textContent = String(si+1).padStart(2,'0');
+    tab.style.background = sec.color;
+    secDiv.appendChild(tab);
+
+    const head = document.createElement('div');
+    const isSecOpen = !!sectionOpenState[si] || !!searchTerm || flaggedOnly || revisionFilter;
+    head.className='section-head'+(isSecOpen?' open':'');
+    head.style.background = sec.color;
+    head.onclick = ()=>{ sectionOpenState[si] = !isSecOpen; render(); };
+
+    const title = document.createElement('span'); title.className='title'; title.textContent=sec.name;
+    const count = document.createElement('span'); count.className='count'; count.textContent=secDone+'/'+secTotal;
+    const stri = document.createElement('span'); stri.className='tri'; stri.textContent='▶';
+    head.appendChild(stri); head.appendChild(title); head.appendChild(count);
+
+    const body = document.createElement('div');
+    body.className='section-body'+(isSecOpen?' open':'');
+    topicNodes.forEach(n=>body.appendChild(n));
+
+    secDiv.appendChild(head); secDiv.appendChild(body);
+    app.appendChild(secDiv);
+  });
+
+  if(app.children.length===0){
+    app.innerHTML = '<div class="loading">No topics match your search/filter.</div>';
+  }
+
+  const stats = computeStats(POLITY_DATA);
+  const pct = stats.total? Math.round(100*stats.done/stats.total) : 0;
+  document.getElementById('overallLabel').textContent = 'Polity · '+stats.done+' / '+stats.total+' topics studied';
+  document.getElementById('overallPct').textContent = pct+'%';
+  document.getElementById('overallBar').style.width = pct+'%';
+  document.getElementById('flagCount').textContent = stats.flagged;
+  document.getElementById('remarkCount').textContent = stats.withRemarks;
+  document.getElementById('sealedCount').textContent = stats.sealed + '/' + stats.totalTopics;
+  document.getElementById('passCount').textContent = stats.passes;
+
+  document.getElementById('flagFilterBtn').classList.toggle('active', flaggedOnly);
+  document.getElementById('revFilterBtn').classList.toggle('active', revisionFilter);
+}
+
+function expandAll(state){
+  POLITY_DATA.forEach((s,si)=>{
+    sectionOpenState[si]=state;
+    s.topics.forEach((t,ti)=>{ topicOpenState[si+'-'+ti]=state; });
+  });
+  render();
+}
+
+function toggleFlagged(){
+  flaggedOnly = !flaggedOnly;
+  if(flaggedOnly) revisionFilter = false;
+  render();
+}
+function toggleRevision(){
+  revisionFilter = !revisionFilter;
+  if(revisionFilter) flaggedOnly = false;
+  render();
+}
+function clearFilter(){
+  flaggedOnly = false;
+  revisionFilter = false;
+  searchTerm = '';
+  document.getElementById('searchBox').value = '';
+  render();
+}
+
+function resetProgress(){
+  if(!confirm('Reset ALL progress (checks, dates, flags, remarks, revision stamps) for Polity?')) return;
+  records = {};
+  saveRecords();
+  render();
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(records, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'upsc-polity-progress.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('importFile').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt){
+    try{
+      const imported = JSON.parse(evt.target.result);
+      records = Object.assign({}, records, imported);
+      saveRecords();
+      render();
+      alert('Progress imported successfully.');
+    }catch(err){
+      alert('Invalid file. Could not import.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+document.getElementById('searchBox').addEventListener('input', function(e){
+  searchTerm = e.target.value.trim();
+  render();
+});
+
+(async function init(){
+  loadRecords();
+  
+  // Pull from cloud FIRST before rendering
+  if(window.ghSync){
+    const remote = await window.ghSync.pull(STORAGE_KEY);
+    if(remote){
+      records = Object.assign({}, records, remote);
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }catch(e){}
+    }
+  }
+  
+  // NOW render with merged data
+  render();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('service-worker.js').then((reg)=>{
+      // Always ask for the latest service-worker.js right away, so an
+      // update deployed on the server is picked up on next visit instead
+      // of silently sitting there until the browser feels like checking.
+      reg.update().catch(()=>{});
+      // If a new SW takes over control (after update), reload once so
+      // the page is served fresh content instead of a stale cached shell.
+      let refreshed = false;
+      navigator.serviceWorker.addEventListener('controllerchange', ()=>{
+        if(refreshed) return;
+        refreshed = true;
+        window.location.reload();
+      });
+    }).catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
